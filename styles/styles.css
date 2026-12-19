@@ -270,31 +270,6 @@ body {
    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
 }
 
-.tag-color-1 {
-   background-color: rgba(201, 16, 195, 0.722);
-   color: var(--color-panel);
-}
-
-.tag-color-2 {
-   background-color: rgba(47, 141, 255, 0.666);
-   color: var(--color-panel);
-}
-
-.tag-color-3 {
-   background-color: rgba(46, 204, 113, 0.7);
-   color: var(--color-panel);
-}
-
-.tag-color-4 {
-   background-color: rgba(230, 37, 37, 0.666);
-   color: var(--color-panel);
-}
-
-.tag-color-5 {
-   background-color: rgba(255, 159, 28, 0.75);
-   color: var(--color-panel);
-}
-
 .share-toggle {
    position: fixed;
    top: 16px;
@@ -555,10 +530,12 @@ body {
    }
 
    .qr-panel {
-      padding: 14px;
-      background-color: #ffffff;
+      padding: 16px;
+      background-color: var(--wood-darker);
       border-radius: 16px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      box-shadow:
+         0 0 0 1px color-mix(in srgb, var(--gold), transparent 55%),
+         0 8px 20px rgba(0, 0, 0, 0.55);
       transform: translateY(8px) scale(0.95) translateZ(0);
    }
 
@@ -1650,28 +1627,42 @@ body {
    display: none;
 }
 
-/* Etiquetas: tela de encuadernación, como los libros */
-.tag {
-   --cloth: #2c5069;
-   padding: 4px 12px;
-   border-radius: 3px;
-   font-size: 0.78rem;
-   letter-spacing: 0.3px;
-   color: #f6efe1;
-   background-color: var(--cloth);
-   background-image: linear-gradient(180deg,
-         color-mix(in srgb, var(--cloth), #fff 12%) 0%,
-         var(--cloth) 55%,
-         color-mix(in srgb, var(--cloth), #000 18%) 100%);
-   border: 1px solid color-mix(in srgb, #e8c77a, transparent 60%);
-   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+/* Áreas de interés: listones de tela con las puntas cortadas en V.
+   La forma de cinta, sin borde, sombra ni esquinas redondeadas, evita
+   que parezcan botones (no son enlaces) */
+.profile-tags {
+   gap: 10px 12px;
+   max-width: 460px;
 }
 
-.tag-color-1 { --cloth: #614083; background-color: var(--cloth); } /* morado */
-.tag-color-2 { --cloth: #1f5790; background-color: var(--cloth); } /* azul */
-.tag-color-3 { --cloth: #2f6544; background-color: var(--cloth); } /* verde */
-.tag-color-4 { --cloth: #963730; background-color: var(--cloth); } /* carmín */
-.tag-color-5 { --cloth: #9c5313; background-color: var(--cloth); } /* ámbar */
+.tag {
+   --cloth: #1f5790;
+   padding: 3px 20px 4px;
+   border-radius: 0;
+   box-shadow: none;
+   font-family: 'Shippori Mincho B1', 'Yu Mincho', 'Hiragino Mincho ProN', Georgia, serif;
+   font-size: 0.82rem;
+   font-weight: 600;
+   line-height: 1.5;
+   color: #f6efe1;
+   background-color: var(--cloth);
+   /* pespunte arriba y abajo, y pliegue más oscuro en las puntas */
+   background-image:
+      repeating-linear-gradient(90deg, rgba(246, 239, 225, 0.4) 0 4px, transparent 4px 7px),
+      repeating-linear-gradient(90deg, rgba(246, 239, 225, 0.4) 0 4px, transparent 4px 7px),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.3), transparent 16px, transparent calc(100% - 16px), rgba(0, 0, 0, 0.3));
+   background-size: 100% 1px, 100% 1px, 100% 100%;
+   background-position: 0 2px, 0 calc(100% - 2px), 0 0;
+   background-repeat: no-repeat;
+   clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%, 9px 50%);
+   cursor: default;
+}
+
+.tag-color-1 { --cloth: #614083; } /* morado */
+.tag-color-2 { --cloth: #1f5790; } /* azul */
+.tag-color-3 { --cloth: #2f6544; } /* verde */
+.tag-color-4 { --cloth: #963730; } /* carmín */
+.tag-color-5 { --cloth: #9c5313; } /* ámbar */
 
 @media (max-width: 480px) {
    .profile-name {
@@ -1763,25 +1754,26 @@ body {
    border: 1px solid color-mix(in srgb, var(--gold), transparent 55%);
 }
 
-/* Menú de idiomas: papel crema con marco de madera */
+/* Menú de idiomas: madera oscura, igual que el panel de compartir */
 .lang-panel {
-   background-color: var(--paper);
+   background-color: var(--wood-darker);
+   background-image: linear-gradient(180deg, rgba(255, 225, 180, 0.06), rgba(0, 0, 0, 0.2));
    box-shadow:
-      0 0 0 3px var(--wood-dark),
-      0 8px 20px rgba(0, 0, 0, 0.5);
+      0 0 0 1px color-mix(in srgb, var(--gold), transparent 55%),
+      0 8px 20px rgba(0, 0, 0, 0.55);
 }
 
 .lang-btn:hover,
 .lang-btn.active {
-   background-color: color-mix(in srgb, var(--paper), var(--wood-dark) 10%);
+   background-color: var(--wood-dark);
 }
 
 .lang-btn.active {
-   border-color: color-mix(in srgb, var(--wood-dark), transparent 50%);
+   border-color: color-mix(in srgb, var(--gold), transparent 45%);
 }
 
 .lang-btn-name {
-   color: var(--wood-darker);
+   color: var(--paper);
 }
 
 /* QR: papel crema con marco de madera (sigue con buen contraste) */
