@@ -1,6 +1,7 @@
 const translations = {
    es: {
      profileTitle: "Maestro en Innovación en Entornos Virtuales de Enseñanza Aprendizaje (MIEVEA) | Ingeniero en Software | Desarrollador de Tecnologías Inmersivas | Investigador en Tecnologías Inmersivas",
+     profileRole: "Desarrollador e Investigador en Tecnologías Inmersivas",
      tags: ["Desarrollo", "Mundos Virtuales", "Educación", "Investigación", "IA Inmersiva"],
      socialMedia: "Redes Sociales",
      linkedinSubtext: "Perfil profesional",
@@ -15,6 +16,8 @@ const translations = {
      googleScholarSubtext: "Citas y artículos",
      academiaSubtext: "Perfil académico",
      orcidSubtext: "0009-0003-5618-2261",
+     loopSubtext: "Perfil de investigador en Frontiers",
+     sciprofilesSubtext: "Perfil de investigador en MDPI",
      publicationsLabel: "Publicaciones destacadas",
      academicProfilesLabel: "Perfiles académicos",
      centersLabel: "Centros y laboratorios de investigación",
@@ -22,7 +25,9 @@ const translations = {
      tramvetSubtext: "Laboratorio TRAMVET – UPSRJ",
      comingSoon: "Próximamente",
      umqResearchSubtext: "Portal de investigación",
-     ciiteSubtext: "Centro de investigación CIITE",
+     umqResearchTitle: "Área de Investigación UMQ",
+     ciiteTitle: "Centro de Investigación en Innovación y Tecnología Educativa",
+     ciiteSubtext: "CIITE – UMQ",
      articleCta: "Ver publicación",
      qrToggleLabel: "Mostrar código QR",
      qrHint: "Escanea para compartir este perfil",
@@ -30,6 +35,7 @@ const translations = {
    },
    en: {
      profileTitle: "Master's Degree in Innovation in Virtual Teaching and Learning Environments (MIEVEA) | Software Engineer | Immersive Technologies Developer | Immersive Technologies Researcher",
+     profileRole: "Immersive Technologies Developer & Researcher",
      tags: ["Development", "Virtual Worlds", "Education", "Research", "Immersive AI"],
      socialMedia: "Social Media",
      linkedinSubtext: "Professional profile",
@@ -44,6 +50,8 @@ const translations = {
      googleScholarSubtext: "Citations and articles",
      academiaSubtext: "Academic profile",
      orcidSubtext: "0009-0003-5618-2261",
+     loopSubtext: "Frontiers researcher profile",
+     sciprofilesSubtext: "MDPI researcher profile",
      publicationsLabel: "Featured Publications",
      academicProfilesLabel: "Academic Profiles",
      centersLabel: "Research Centers and Labs",
@@ -51,7 +59,9 @@ const translations = {
      tramvetSubtext: "TRAMVET Laboratory – UPSRJ",
      comingSoon: "Coming soon",
      umqResearchSubtext: "Research portal",
-     ciiteSubtext: "CIITE research center",
+     umqResearchTitle: "UMQ Research Area",
+     ciiteTitle: "Research Center for Innovation and Educational Technology",
+     ciiteSubtext: "CIITE – UMQ",
      articleCta: "View publication",
      qrToggleLabel: "Show QR code",
      qrHint: "Scan to share this profile",
@@ -59,6 +69,7 @@ const translations = {
    },
    ja: {
      profileTitle: "仮想教育・学習環境におけるイノベーション修士（MIEVEA） | ソフトウェアエンジニア | イマーシブテクノロジー開発者 | イマーシブテクノロジー研究者",
+     profileRole: "イマーシブテクノロジー開発者・研究者",
      tags: ["開発", "バーチャルワールド", "教育", "研究", "イマーシブAI"],
      socialMedia: "ソーシャルメディア",
      linkedinSubtext: "プロフェッショナルプロフィール",
@@ -73,6 +84,8 @@ const translations = {
      googleScholarSubtext: "引用と記事",
      academiaSubtext: "学術プロフィール",
      orcidSubtext: "0009-0003-5618-2261",
+     loopSubtext: "Frontiersの研究者プロフィール",
+     sciprofilesSubtext: "MDPIの研究者プロフィール",
      publicationsLabel: "注目の出版物",
      academicProfilesLabel: "学術プロフィール",
      centersLabel: "研究センター・研究室",
@@ -80,7 +93,9 @@ const translations = {
      tramvetSubtext: "TRAMVET研究室 – UPSRJ",
      comingSoon: "近日公開",
      umqResearchSubtext: "研究ポータル",
-     ciiteSubtext: "CIITE研究センター",
+     umqResearchTitle: "UMQ 研究部門",
+     ciiteTitle: "教育イノベーション・テクノロジー研究センター",
+     ciiteSubtext: "CIITE – UMQ",
      articleCta: "論文を見る",
      qrToggleLabel: "QRコードを表示",
      qrHint: "スキャンしてこのプロフィールを共有",
@@ -88,6 +103,7 @@ const translations = {
    },
    de: {
      profileTitle: "Master in Innovation in virtuellen Lehr- und Lernumgebungen (MIEVEA) | Softwareingenieur | Entwickler immersiver Technologien | Forscher für immersive Technologien",
+     profileRole: "Entwickler und Forscher für immersive Technologien",
      tags: ["Entwicklung", "Virtuelle Welten", "Bildung", "Forschung", "Immersive KI"],
      socialMedia: "Soziale Medien",
      linkedinSubtext: "Berufliches Profil",
@@ -102,6 +118,8 @@ const translations = {
      googleScholarSubtext: "Zitate und Artikel",
      academiaSubtext: "Akademisches Profil",
      orcidSubtext: "0009-0003-5618-2261",
+     loopSubtext: "Forscherprofil bei Frontiers",
+     sciprofilesSubtext: "Forscherprofil bei MDPI",
      publicationsLabel: "Ausgewählte Publikationen",
      academicProfilesLabel: "Akademische Profile",
      centersLabel: "Forschungszentren und Labore",
@@ -109,7 +127,9 @@ const translations = {
      tramvetSubtext: "TRAMVET-Labor – UPSRJ",
      comingSoon: "Demnächst",
      umqResearchSubtext: "Forschungsportal",
-     ciiteSubtext: "Forschungszentrum CIITE",
+     umqResearchTitle: "Forschungsbereich UMQ",
+     ciiteTitle: "Forschungszentrum für Innovation und Bildungstechnologie",
+     ciiteSubtext: "CIITE – UMQ",
      articleCta: "Publikation ansehen",
      qrToggleLabel: "QR-Code anzeigen",
      qrHint: "Scannen, um dieses Profil zu teilen",
@@ -117,6 +137,7 @@ const translations = {
    },
    fr: {
      profileTitle: "Master en Innovation dans les Environnements Virtuels d'Enseignement et d'Apprentissage (MIEVEA) | Ingénieur logiciel | Développeur de technologies immersives | Chercheur en technologies immersives",
+     profileRole: "Développeur et chercheur en technologies immersives",
      tags: ["Développement", "Mondes virtuels", "Éducation", "Recherche", "IA immersive"],
      socialMedia: "Réseaux sociaux",
      linkedinSubtext: "Profil professionnel",
@@ -131,6 +152,8 @@ const translations = {
      googleScholarSubtext: "Citations et articles",
      academiaSubtext: "Profil académique",
      orcidSubtext: "0009-0003-5618-2261",
+     loopSubtext: "Profil de chercheur sur Frontiers",
+     sciprofilesSubtext: "Profil de chercheur sur MDPI",
      publicationsLabel: "Publications en vedette",
      academicProfilesLabel: "Profils académiques",
      centersLabel: "Centres et laboratoires de recherche",
@@ -138,7 +161,9 @@ const translations = {
      tramvetSubtext: "Laboratoire TRAMVET – UPSRJ",
      comingSoon: "Bientôt",
      umqResearchSubtext: "Portail de recherche",
-     ciiteSubtext: "Centre de recherche CIITE",
+     umqResearchTitle: "Département de recherche UMQ",
+     ciiteTitle: "Centre de recherche en innovation et technologie éducative",
+     ciiteSubtext: "CIITE – UMQ",
      articleCta: "Voir la publication",
      qrToggleLabel: "Afficher le code QR",
      qrHint: "Scannez pour partager ce profil",
@@ -146,6 +171,7 @@ const translations = {
    },
    hi: {
      profileTitle: "आभासी शिक्षण एवं अधिगम वातावरण में नवाचार में मास्टर (MIEVEA) | सॉफ़्टवेयर इंजीनियर | इमर्सिव टेक्नोलॉजी डेवलपर | इमर्सिव टेक्नोलॉजी शोधकर्ता",
+     profileRole: "इमर्सिव टेक्नोलॉजी डेवलपर एवं शोधकर्ता",
      tags: ["विकास", "आभासी दुनिया", "शिक्षा", "अनुसंधान", "इमर्सिव एआई"],
      socialMedia: "सोशल मीडिया",
      linkedinSubtext: "पेशेवर प्रोफ़ाइल",
@@ -160,6 +186,8 @@ const translations = {
      googleScholarSubtext: "उद्धरण और लेख",
      academiaSubtext: "शैक्षणिक प्रोफ़ाइल",
      orcidSubtext: "0009-0003-5618-2261",
+     loopSubtext: "Frontiers पर शोधकर्ता प्रोफ़ाइल",
+     sciprofilesSubtext: "MDPI पर शोधकर्ता प्रोफ़ाइल",
      publicationsLabel: "प्रमुख प्रकाशन",
      academicProfilesLabel: "शैक्षणिक प्रोफ़ाइल",
      centersLabel: "अनुसंधान केंद्र और प्रयोगशालाएँ",
@@ -167,7 +195,9 @@ const translations = {
      tramvetSubtext: "TRAMVET प्रयोगशाला – UPSRJ",
      comingSoon: "जल्द आ रहा है",
      umqResearchSubtext: "अनुसंधान पोर्टल",
-     ciiteSubtext: "CIITE अनुसंधान केंद्र",
+     umqResearchTitle: "UMQ अनुसंधान क्षेत्र",
+     ciiteTitle: "नवाचार और शैक्षिक प्रौद्योगिकी अनुसंधान केंद्र",
+     ciiteSubtext: "CIITE – UMQ",
      articleCta: "प्रकाशन देखें",
      qrToggleLabel: "क्यूआर कोड दिखाएं",
      qrHint: "इस प्रोफ़ाइल को साझा करने के लिए स्कैन करें",
@@ -175,6 +205,7 @@ const translations = {
    },
    ru: {
      profileTitle: "Магистр в области инноваций в виртуальных средах преподавания и обучения (MIEVEA) | Инженер-программист | Разработчик иммерсивных технологий | Исследователь иммерсивных технологий",
+     profileRole: "Разработчик и исследователь иммерсивных технологий",
      tags: ["Разработка", "Виртуальные миры", "Образование", "Исследования", "Иммерсивный ИИ"],
      socialMedia: "Социальные сети",
      linkedinSubtext: "Профессиональный профиль",
@@ -189,6 +220,8 @@ const translations = {
      googleScholarSubtext: "Цитаты и статьи",
      academiaSubtext: "Академический профиль",
      orcidSubtext: "0009-0003-5618-2261",
+     loopSubtext: "Профиль исследователя в Frontiers",
+     sciprofilesSubtext: "Профиль исследователя в MDPI",
      publicationsLabel: "Избранные публикации",
      academicProfilesLabel: "Академические профили",
      centersLabel: "Исследовательские центры и лаборатории",
@@ -196,7 +229,9 @@ const translations = {
      tramvetSubtext: "Лаборатория TRAMVET – UPSRJ",
      comingSoon: "Скоро",
      umqResearchSubtext: "Исследовательский портал",
-     ciiteSubtext: "Исследовательский центр CIITE",
+     umqResearchTitle: "Исследовательский отдел UMQ",
+     ciiteTitle: "Исследовательский центр инноваций и образовательных технологий",
+     ciiteSubtext: "CIITE – UMQ",
      articleCta: "Смотреть публикацию",
      qrToggleLabel: "Показать QR-код",
      qrHint: "Отсканируйте, чтобы поделиться этим профилем",
@@ -204,6 +239,7 @@ const translations = {
    },
    pt: {
      profileTitle: "Mestre em Inovação em Ambientes Virtuais de Ensino e Aprendizagem (MIEVEA) | Engenheiro de Software | Desenvolvedor de Tecnologias Imersivas | Pesquisador de Tecnologias Imersivas",
+     profileRole: "Desenvolvedor e Pesquisador de Tecnologias Imersivas",
      tags: ["Desenvolvimento", "Mundos Virtuais", "Educação", "Pesquisa", "IA Imersiva"],
      socialMedia: "Redes Sociais",
      linkedinSubtext: "Perfil profissional",
@@ -218,6 +254,8 @@ const translations = {
      googleScholarSubtext: "Citações e artigos",
      academiaSubtext: "Perfil acadêmico",
      orcidSubtext: "0009-0003-5618-2261",
+     loopSubtext: "Perfil de pesquisador na Frontiers",
+     sciprofilesSubtext: "Perfil de pesquisador na MDPI",
      publicationsLabel: "Publicações em destaque",
      academicProfilesLabel: "Perfis acadêmicos",
      centersLabel: "Centros e laboratórios de pesquisa",
@@ -225,7 +263,9 @@ const translations = {
      tramvetSubtext: "Laboratório TRAMVET – UPSRJ",
      comingSoon: "Em breve",
      umqResearchSubtext: "Portal de pesquisa",
-     ciiteSubtext: "Centro de pesquisa CIITE",
+     umqResearchTitle: "Área de Pesquisa UMQ",
+     ciiteTitle: "Centro de Pesquisa em Inovação e Tecnologia Educacional",
+     ciiteSubtext: "CIITE – UMQ",
      articleCta: "Ver publicação",
      qrToggleLabel: "Mostrar código QR",
      qrHint: "Escaneie para compartilhar este perfil",
@@ -233,6 +273,7 @@ const translations = {
    },
    zh: {
      profileTitle: "虚拟教学与学习环境创新硕士（MIEVEA） | 软件工程师 | 沉浸式技术开发者 | 沉浸式技术研究员",
+     profileRole: "沉浸式技术开发者与研究员",
      tags: ["开发", "虚拟世界", "教育", "研究", "沉浸式人工智能"],
      socialMedia: "社交媒体",
      linkedinSubtext: "专业档案",
@@ -247,6 +288,8 @@ const translations = {
      googleScholarSubtext: "引用和文章",
      academiaSubtext: "学术档案",
      orcidSubtext: "0009-0003-5618-2261",
+     loopSubtext: "Frontiers 研究人员档案",
+     sciprofilesSubtext: "MDPI 研究人员档案",
      publicationsLabel: "精选出版物",
      academicProfilesLabel: "学术档案",
      centersLabel: "研究中心与实验室",
@@ -254,7 +297,9 @@ const translations = {
      tramvetSubtext: "TRAMVET 实验室 – UPSRJ",
      comingSoon: "即将推出",
      umqResearchSubtext: "研究门户",
-     ciiteSubtext: "CIITE 研究中心",
+     umqResearchTitle: "UMQ 研究部",
+     ciiteTitle: "创新与教育技术研究中心",
+     ciiteSubtext: "CIITE – UMQ",
      articleCta: "查看出版物",
      qrToggleLabel: "显示二维码",
      qrHint: "扫描以分享此主页",
@@ -286,7 +331,18 @@ const translations = {
      langToggle.setAttribute('aria-label', `Cambiar idioma, idioma actual: ${activeBtn.getAttribute('title') || lang}`);
    }
 
-   document.querySelector('.profile-description').textContent = translations[lang].profileTitle;
+   // profileTitle: "Maestría | Ingeniería | Desarrollador | Investigador"
+   // Se muestra en dos líneas: rol principal (profileRole, unificado)
+   // y estudios (maestría · ingeniería) más pequeños.
+   const titleParts = translations[lang].profileTitle.split('|').map(p => p.trim());
+   const roleEl = document.querySelector('.profile-role');
+   const degreesEl = document.querySelector('.profile-degrees');
+   if (roleEl && degreesEl && titleParts.length >= 4) {
+     roleEl.textContent = translations[lang].profileRole || titleParts.slice(2).join(' · ');
+     degreesEl.textContent = titleParts.slice(0, 2).join(' · ');
+   } else {
+     document.querySelector('.profile-description').textContent = translations[lang].profileTitle;
+   }
 
    const tagElements = document.querySelectorAll('.tag');
    for (let i = 0; i < tagElements.length && i < translations[lang].tags.length; i++) {
@@ -297,11 +353,12 @@ const translations = {
    document.querySelector('.programming-header h2').innerHTML = `<i class="fas fa-code"></i> ${translations[lang].programming}`;
    document.querySelector('.research-header h2').innerHTML = `<i class="fas fa-flask"></i> ${translations[lang].research}`;
    
-   document.querySelectorAll('.link-subtext[data-i18n]').forEach(el => {
+   document.querySelectorAll('.link-subtext[data-i18n], .link-text[data-i18n]').forEach(el => {
      el.textContent = translations[lang][el.dataset.i18n];
    });
 
-   document.querySelector('.publications-label-text').textContent = translations[lang].publicationsLabel;
+   const pubLabel = document.querySelector('.publications-label-text');
+   if (pubLabel) pubLabel.textContent = translations[lang].publicationsLabel;
    document.querySelector('.profiles-label-text').textContent = translations[lang].academicProfilesLabel;
    document.querySelector('.centers-label-text').textContent = translations[lang].centersLabel;
    document.querySelectorAll('.soon-badge').forEach(el => {

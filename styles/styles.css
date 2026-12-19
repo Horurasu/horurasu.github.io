@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;700&display=swap');
+
 :root {
    --primary-color: #ede7dbe0;
    --secondary-color: #f5f5f5;
@@ -21,6 +23,7 @@
 }
 
 body {
+   background-color: #1e3232;
    color: var(--text-color);
    min-height: 100vh;
    position: relative;
@@ -619,9 +622,21 @@ body {
    width: 100%;
    height: 100%;
    min-height: 100vh;
-   background-image: url('/assets/background/skybackground.jpg');
-   background-size: cover;
-   background-position: center;
+   /* Pared japonesa: 鉄色 (tetsu-iro) + luz de lámpara + asanoha tenue */
+   background-color: #1e3232;
+   background-image:
+      /* luz cálida de lámpara detrás del librero */
+      radial-gradient(ellipse 60% 55% at 50% 38%,
+         rgba(255, 214, 160, 0.10) 0%,
+         rgba(255, 214, 160, 0.04) 45%,
+         rgba(255, 214, 160, 0) 75%),
+      /* viñeta: las orillas de la pared más oscuras */
+      radial-gradient(ellipse 120% 100% at 50% 40%,
+         rgba(0, 0, 0, 0) 45%,
+         rgba(0, 0, 0, 0.38) 100%),
+      /* patrón asanoha (麻の葉) */
+      url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='36.00' height='62.35' viewBox='0 0 36.00 62.35'><path d='M36.0 62.35L54.0 72.75M0.0 0.0L18.0 -31.18M18.0 31.18L18.0 51.96M-18.0 51.96L0.0 62.35M18.0 31.18L36.0 0.0M0.0 62.35L36.0 62.35M0.0 62.35L18.0 31.18M36.0 0.0L72.0 0.0M36.0 62.35L72.0 62.35M18.0 51.96L36.0 62.35M0.0 62.35L18.0 93.53M-18.0 31.18L0.0 0.0M18.0 93.53L36.0 62.35M18.0 -31.18L36.0 0.0M18.0 31.18L54.0 31.18M36.0 0.0L54.0 10.39M36.0 62.35L36.0 83.14M0.0 -20.78L0.0 0.0M18.0 31.18L36.0 62.35M0.0 0.0L18.0 10.39M-18.0 -31.18L0.0 0.0M0.0 41.57L18.0 31.18M36.0 0.0L54.0 -10.39M18.0 31.18L36.0 41.57M36.0 0.0L36.0 20.78M36.0 62.35L54.0 51.96M-18.0 93.53L0.0 62.35M0.0 62.35L18.0 72.75M36.0 20.78L54.0 31.18M-18.0 31.18L0.0 62.35M-18.0 31.18L0.0 41.57M36.0 0.0L54.0 31.18M0.0 0.0L18.0 -10.39M18.0 10.39L36.0 0.0M0.0 0.0L36.0 0.0M36.0 0.0L54.0 -31.18M36.0 62.35L54.0 31.18M18.0 -10.39L36.0 0.0M18.0 72.75L36.0 62.35M36.0 62.35L54.0 93.53M-18.0 10.39L0.0 0.0M36.0 -20.78L36.0 0.0M18.0 31.18L36.0 20.78M-18.0 -10.39L0.0 0.0M0.0 62.35L18.0 51.96M-36.0 0.0L0.0 0.0M0.0 41.57L0.0 62.35M18.0 10.39L18.0 31.18M0.0 20.78L18.0 31.18M0.0 62.35L0.0 83.14M-36.0 62.35L0.0 62.35M-18.0 72.75L0.0 62.35M0.0 0.0L0.0 20.78M36.0 41.57L54.0 31.18M0.0 0.0L18.0 31.18M-18.0 31.18L0.0 20.78M-18.0 31.18L18.0 31.18M36.0 41.57L36.0 62.35' fill='none' stroke='%23ffffff' stroke-opacity='0.05' stroke-width='1'/></svg>");
+   background-size: 100% 100%, 100% 100%, 36px 62.35px;
    z-index: -1;
 }
 
@@ -631,8 +646,7 @@ body {
    left: 0;
    width: 100%;
    height: 100%;
-   background-color: rgba(0, 0, 0, 0.462);
-   backdrop-filter: blur(3px);
+   background-color: transparent;
    z-index: -1;
    pointer-events: none;
    will-change: transform;
@@ -791,6 +805,16 @@ body {
 
 .link-image.tramvet-icon {
    background-color: #6A3FA0;
+   color: #ffffff;
+}
+
+.link-image.loop-icon {
+   background-color: #D6402C;
+   color: #ffffff;
+}
+
+.link-image.sciprofiles-icon {
+   background-color: #4F5671;
    color: #ffffff;
 }
 
@@ -1073,7 +1097,10 @@ body {
 }
 
 .reveal-init.reveal-in {
-   animation: fadeSlideUp 0.5s ease forwards;
+   /* sin "forwards": al terminar la animación el elemento vuelve a sus
+      propios estilos y el hover puede usar transform */
+   opacity: 1;
+   animation: fadeSlideUp 0.5s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1085,4 +1112,720 @@ body {
       animation: none;
       transform: none;
    }
+}
+
+
+/* ==========================================================
+   Botones tipo lomo de libro acostado
+   ========================================================== */
+
+.link {
+   --cloth: #2c5069;
+   --ink: #f6efe1;
+   --rule: #e8c77a;
+   position: relative;
+   isolation: isolate;
+   /* Cada libro con su propio largo, grosor y desalineación (ver abajo) */
+   width: var(--len, 100%);
+   margin-left: var(--shift, 0%);
+   padding: var(--thick, 7px) 24px var(--thick, 7px) 36px;
+   background-color: var(--cloth);
+   /* Curva del lomo (horizontal): borde superior oscuro, banda de brillo,
+      cuerpo y borde inferior en sombra, como un lomo redondeado */
+   /* Sombras en un tono más oscuro del mismo color (no negro),
+      con transiciones largas para que la curva sea suave */
+   background-image:
+      /* desgaste: puntas un poco más claras por el uso */
+      radial-gradient(circle at 100% 0%, rgba(255, 245, 225, 0.16), transparent 16px),
+      radial-gradient(circle at 100% 100%, rgba(255, 245, 225, 0.12), transparent 14px),
+      radial-gradient(ellipse 40px 10px at 70% 100%, rgba(255, 245, 225, 0.05), transparent),
+      /* trama de tela de encuadernación (urdimbre y trama) */
+      repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 3px),
+      /* curva del lomo */
+      linear-gradient(180deg,
+         color-mix(in srgb, var(--cloth), #000 22%) 0%,
+         color-mix(in srgb, var(--cloth), #fff 14%) 20%,
+         color-mix(in srgb, var(--cloth), #fff 6%) 38%,
+         var(--cloth) 58%,
+         color-mix(in srgb, var(--cloth), #000 10%) 82%,
+         color-mix(in srgb, var(--cloth), #000 24%) 100%);
+   color: var(--ink);
+   /* Tapas: el canto de las tapas de cartón arriba y abajo del lomo */
+   border: 0;
+   border-top: 2px solid color-mix(in srgb, var(--cloth), #000 38%);
+   border-bottom: 2px solid color-mix(in srgb, var(--cloth), #000 45%);
+   border-radius: 3px 8px 8px 3px;
+   box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.25),
+      0 6px 12px -4px rgba(0, 0, 0, 0.35);
+   transition: transform 220ms ease, box-shadow 220ms ease, filter 220ms ease;
+}
+
+/* Lomo: costado izquierdo con curva oscura y un brillo leve */
+.link::before {
+   content: "";
+   position: absolute;
+   top: 0;
+   bottom: 0;
+   left: 0;
+   width: 16px;
+   border-radius: 3px 0 0 3px;
+   background:
+      /* cabezada: la banda de hilo de colores en el extremo del lomo */
+      repeating-linear-gradient(180deg,
+         color-mix(in srgb, #e8d6ae, var(--cloth) 45%) 0 2px,
+         color-mix(in srgb, var(--cloth), #000 30%) 2px 4px) left / 2px 100% no-repeat,
+      linear-gradient(90deg,
+         color-mix(in srgb, var(--cloth), #000 30%) 0%,
+         color-mix(in srgb, var(--cloth), #000 10%) 30%,
+         color-mix(in srgb, var(--cloth), #fff 12%) 55%,
+         color-mix(in srgb, var(--cloth), #000 15%) 100%);
+   pointer-events: none;
+   z-index: -1;
+}
+
+/* Filetes dorados cerca de los extremos */
+.link::after {
+   content: "";
+   position: absolute;
+   inset: 0;
+   background:
+      linear-gradient(var(--rule), var(--rule)) left 22px center / 1px calc(100% - 14px) no-repeat,
+      linear-gradient(var(--rule), var(--rule)) left 25px center / 1px calc(100% - 14px) no-repeat,
+      linear-gradient(var(--rule), var(--rule)) right 10px center / 1px calc(100% - 14px) no-repeat,
+      linear-gradient(var(--rule), var(--rule)) right 13px center / 1px calc(100% - 14px) no-repeat;
+   opacity: 0.35;
+   pointer-events: none;
+   z-index: -1;
+}
+
+/* Hover: el libro se saca de la pila (se desliza hacia afuera y apenas
+   se levanta); la sombra cae sobre el libro de abajo. Sin brillo ni halo. */
+.link:hover {
+   z-index: 2;
+   background-color: var(--cloth);
+   transform: translate(14px, -2px);
+   box-shadow:
+      0 4px 6px -1px rgba(0, 0, 0, 0.45),
+      0 12px 18px -6px rgba(0, 0, 0, 0.55);
+}
+
+/* Reflejo de luz en el estampado del título */
+.link:hover .link-text {
+   text-shadow:
+      0 1px 0 rgba(0, 0, 0, 0.45),
+      0 0 8px rgba(255, 236, 190, 0.35);
+}
+
+.link:active {
+   transform: translate(14px, -1px);
+   box-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.4),
+      0 8px 12px -6px rgba(0, 0, 0, 0.5);
+}
+
+.link:focus-visible {
+   outline: 3px solid #f6efe1;
+   outline-offset: 3px;
+}
+
+/* Ícono: sello de editorial al final del lomo, sin cuadro,
+   separado del título por una línea fina */
+.link .link-image,
+.link .link-image[class*="-icon"],
+.link .link-image:has(i) {
+   order: 3;
+   width: auto;
+   height: auto;
+   padding: 0 0 0 12px;
+   margin: 0 0 0 12px;
+   font-size: 16px;
+   border-radius: 0;
+   background-color: transparent;
+   box-shadow: none;
+   border-left: 1px solid color-mix(in srgb, var(--rule), transparent 65%);
+   align-self: stretch;
+   color: var(--ink);
+   opacity: 0.85;
+}
+
+.link .soon-badge {
+   order: 2;
+}
+
+.link .link-image i {
+   color: inherit;
+}
+
+/* Texto: título impreso en el lomo */
+.link > div:not(.link-image) {
+   flex: 1;
+   min-width: 0;
+}
+
+.link .link-text {
+   font-family: 'Shippori Mincho B1', 'Yu Mincho', 'Hiragino Mincho ProN', Georgia, serif;
+   font-size: 16px;
+   font-weight: 700;
+   line-height: 1.2;
+   letter-spacing: 0.2px;
+   color: var(--ink);
+   /* estampado en la tela: hundido con sombra abajo y un borde de luz arriba */
+   text-shadow:
+      0 1px 0 rgba(0, 0, 0, 0.45),
+      0 -1px 0 rgba(255, 255, 255, 0.06);
+   overflow-wrap: anywhere;
+}
+
+.link .link-subtext {
+   color: var(--ink);
+   opacity: 0.8;
+   overflow-wrap: anywhere;
+}
+
+/* "Próximamente": sin levantarse */
+.link--soon:hover,
+.link--soon:active {
+   background-color: var(--cloth);
+   transform: none;
+   filter: none;
+   box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.25),
+      0 6px 12px -4px rgba(0, 0, 0, 0.35);
+}
+
+.link .soon-badge {
+   margin-left: 10px;
+   background-color: rgba(0, 0, 0, 0.22);
+   color: var(--ink);
+   border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* Colores de tela por botón: tono de cada marca con luminosidad y
+   saturación igualadas (OKLCH: L 0.41–0.52, C 0.07–0.13) para que
+   todos parezcan de la misma colección */
+.link[href*="linkedin.com"]      { --cloth: #1f5790; } /* azul LinkedIn profundo */
+.link[href^="https://x.com"]     { --cloth: #006e8e; } /* azul cielo */
+.link[href*="facebook.com"]      { --cloth: #4a488d; } /* azul índigo */
+.link[href*="youtube.com"]       { --cloth: #963730; } /* rojo carmín */
+.link[href*="scholar.google"]    { --cloth: #3f62a2; } /* azul Google */
+.link[href*="researchgate.net"]  { --cloth: #007167; } /* turquesa */
+.link[href*="academia.edu"]      { --cloth: #494d54; } /* grafito */
+.link[href*="orcid.org"]         { --cloth: #566d27; } /* verde oliva ORCID */
+.link[href*="frontiersin.org"]   { --cloth: #95402b; } /* bermellón */
+.link[href*="sciprofiles.com"]   { --cloth: #5e4f79; } /* pizarra violácea */
+.link[href*="investigacion.umq"] { --cloth: #32487b; } /* azul medianoche */
+.link[href*="ciite.umq"]         { --cloth: #00646d; } /* petróleo */
+.link.link--soon                 { --cloth: #614083; } /* morado */
+.link[href*="github.com"]        { --cloth: #404248; } /* negro carbón */
+.link[href*="stackoverflow.com"] { --cloth: #9c5313; } /* naranja ámbar */
+
+/* ----------------------------------------------------------
+   Distintos diseños de lomo (no todos los libros son iguales)
+   1 clásico  : doble filete en los extremos (diseño base)
+   2 nervios  : bandas en relieve como libro encuadernado en piel
+   3 etiqueta : título sobre una etiqueta oscura con borde dorado
+   4 bloque   : franja de otro tono en el extremo con el sello
+   5 dorado   : filetes dorados gruesos y brillantes
+   6 costura  : pespunte a lo largo del lomo
+   ---------------------------------------------------------- */
+
+/* 2 · nervios */
+.link[href*="facebook.com"]::after,
+.link[href*="academia.edu"]::after,
+.link.link--soon::after {
+   background:
+      linear-gradient(90deg,
+         color-mix(in srgb, var(--cloth), #000 40%),
+         color-mix(in srgb, var(--cloth), #fff 22%) 50%,
+         color-mix(in srgb, var(--cloth), #000 40%)) left 20px center / 6px 100% no-repeat,
+      linear-gradient(90deg,
+         color-mix(in srgb, var(--cloth), #000 40%),
+         color-mix(in srgb, var(--cloth), #fff 22%) 50%,
+         color-mix(in srgb, var(--cloth), #000 40%)) right 9px center / 6px 100% no-repeat;
+   opacity: 1;
+}
+
+/* 3 · etiqueta */
+.link[href*="youtube.com"] > div:not(.link-image),
+.link[href*="sciprofiles.com"] > div:not(.link-image),
+.link[href*="github.com"] > div:not(.link-image) {
+   flex: 0 1 auto;
+   padding: 2px 10px 3px;
+   background-color: color-mix(in srgb, var(--cloth), #000 35%);
+   border: 1px solid color-mix(in srgb, var(--rule), transparent 45%);
+   border-radius: 2px;
+   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.link[href*="youtube.com"] .link-image,
+.link[href*="sciprofiles.com"] .link-image,
+.link[href*="github.com"] .link-image {
+   margin-left: auto;
+}
+
+/* Compensa la altura de la etiqueta para que mida igual que los demás */
+.link[href*="youtube.com"],
+.link[href*="sciprofiles.com"],
+.link[href*="github.com"] {
+   --thick: 3.5px;
+}
+
+.link[href*="youtube.com"]::after,
+.link[href*="sciprofiles.com"]::after,
+.link[href*="github.com"]::after {
+   background:
+      linear-gradient(var(--rule), var(--rule)) left 23px center / 1px calc(100% - 14px) no-repeat,
+      linear-gradient(var(--rule), var(--rule)) right 11px center / 1px calc(100% - 14px) no-repeat;
+}
+
+/* 4 · bloque */
+.link[href^="https://x.com"]::after,
+.link[href*="orcid.org"]::after,
+.link[href*="stackoverflow.com"]::after {
+   background:
+      linear-gradient(color-mix(in srgb, var(--cloth), #000 38%), color-mix(in srgb, var(--cloth), #000 38%)) right 0 center / 54px 100% no-repeat,
+      linear-gradient(var(--rule), var(--rule)) right 54px center / 2px 100% no-repeat,
+      linear-gradient(var(--rule), var(--rule)) left 23px center / 1px calc(100% - 14px) no-repeat;
+   opacity: 0.9;
+}
+
+.link[href^="https://x.com"] .link-image,
+.link[href*="orcid.org"] .link-image,
+.link[href*="stackoverflow.com"] .link-image {
+   border-left: 0;
+   padding-left: 0;
+   margin-left: 30px;
+   margin-right: -6px;
+}
+
+/* 5 · dorado */
+.link[href*="scholar.google"]::after,
+.link[href*="investigacion.umq"]::after {
+   background:
+      linear-gradient(var(--rule), var(--rule)) left 20px center / 3px 100% no-repeat,
+      linear-gradient(var(--rule), var(--rule)) left 26px center / 1px 100% no-repeat,
+      linear-gradient(var(--rule), var(--rule)) right 8px center / 3px 100% no-repeat,
+      linear-gradient(var(--rule), var(--rule)) right 14px center / 1px 100% no-repeat;
+   opacity: 0.7;
+}
+
+/* 6 · costura */
+.link[href*="researchgate.net"]::after,
+.link[href*="ciite.umq"]::after {
+   background:
+      repeating-linear-gradient(90deg, var(--rule) 0 6px, transparent 6px 11px) left 20px top 4px / calc(100% - 32px) 1px no-repeat,
+      repeating-linear-gradient(90deg, var(--rule) 0 6px, transparent 6px 11px) left 20px bottom 4px / calc(100% - 32px) 1px no-repeat;
+   opacity: 0.5;
+}
+
+/* Libros apilados: poca separación entre botones consecutivos
+   (el contenedor usa gap: 15px; esto lo deja en 4px) */
+.link + .link,
+.link[style*="display:none"] + .link {
+   margin-top: -11px;
+}
+
+@media (max-width: 480px) {
+   .link {
+      padding: calc(var(--thick, 7px) - 1px) 18px calc(var(--thick, 7px) - 1px) 30px;
+   }
+
+   .link::after {
+      background:
+         linear-gradient(var(--rule), var(--rule)) left 20px center / 1px calc(100% - 12px) no-repeat,
+         linear-gradient(var(--rule), var(--rule)) right 8px center / 1px calc(100% - 12px) no-repeat;
+   }
+
+   .link .link-image,
+   .link .link-image[class*="-icon"],
+   .link .link-image:has(i) {
+      font-size: 14px;
+      padding-left: 10px;
+      margin-left: 8px;
+   }
+
+   .link:hover,
+   .link:active {
+      transform: translate(8px, -2px);
+   }
+
+   .link .link-text {
+      font-size: 15px;
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .link {
+      transition: none;
+   }
+}
+
+.link .link-subtext {
+   font-size: 11px;
+   margin-top: 1px;
+}
+
+/* ==========================================================
+   Repisa de madera bajo cada grupo de libros
+   ========================================================== */
+
+.shelf {
+   position: relative;
+   height: 14px;
+   margin: -13px -10px 26px;
+   border-radius: 2px;
+   background-color: #6b4226;
+   background-image:
+      /* canto frontal: brillo arriba, sombra abajo */
+      linear-gradient(180deg,
+         rgba(255, 225, 180, 0.35) 0%,
+         rgba(255, 225, 180, 0.08) 18%,
+         rgba(0, 0, 0, 0) 45%,
+         rgba(0, 0, 0, 0.30) 100%),
+      /* vetas de la madera */
+      repeating-linear-gradient(178deg,
+         rgba(0, 0, 0, 0) 0px,
+         rgba(0, 0, 0, 0) 3px,
+         rgba(40, 20, 8, 0.22) 3px,
+         rgba(40, 20, 8, 0.22) 4px),
+      repeating-linear-gradient(90deg,
+         rgba(255, 255, 255, 0) 0px,
+         rgba(255, 255, 255, 0.05) 40px,
+         rgba(0, 0, 0, 0.06) 90px,
+         rgba(255, 255, 255, 0) 140px);
+   box-shadow:
+      inset 0 1px 0 rgba(255, 230, 190, 0.35),
+      0 3px 4px rgba(0, 0, 0, 0.45),
+      0 10px 16px -6px rgba(0, 0, 0, 0.6);
+}
+
+@media (max-width: 480px) {
+   .shelf {
+      height: 12px;
+      margin: -13px -6px 22px;
+   }
+}
+
+/* Ménsulas: soportes de madera bajo cada repisa */
+.shelf::before,
+.shelf::after {
+   content: "";
+   position: absolute;
+   top: 100%;
+   width: 22px;
+   height: 26px;
+   background-color: #5a3720;
+   background-image:
+      linear-gradient(90deg,
+         rgba(255, 225, 180, 0.22) 0%,
+         rgba(255, 225, 180, 0) 35%,
+         rgba(0, 0, 0, 0.25) 100%),
+      repeating-linear-gradient(180deg,
+         rgba(0, 0, 0, 0) 0px,
+         rgba(0, 0, 0, 0) 3px,
+         rgba(40, 20, 8, 0.2) 3px,
+         rgba(40, 20, 8, 0.2) 4px);
+   /* forma de ménsula: brazo vertical + brazo superior con curva cóncava */
+   -webkit-mask: radial-gradient(circle at 100% 100%, transparent 17px, #000 17.5px);
+   mask: radial-gradient(circle at 100% 100%, transparent 17px, #000 17.5px);
+   filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.5));
+   pointer-events: none;
+}
+
+.shelf::before {
+   left: 12%;
+}
+
+.shelf::after {
+   right: 12%;
+   transform: scaleX(-1);
+}
+
+@media (max-width: 480px) {
+   .shelf::before,
+   .shelf::after {
+      width: 18px;
+      height: 22px;
+      -webkit-mask: radial-gradient(circle at 100% 100%, transparent 14px, #000 14.5px);
+      mask: radial-gradient(circle at 100% 100%, transparent 14px, #000 14.5px);
+   }
+}
+
+
+/* ==========================================================
+   Encabezado del perfil (estilo librería / biblioteca)
+   ========================================================== */
+
+/* Foto: retrato con marco dorado y madera, como colgado en la pared */
+.profile-image {
+   border: 3px solid #c9a96a;
+   box-shadow:
+      0 0 0 5px #4a2d19,
+      0 0 0 6px rgba(201, 169, 106, 0.45),
+      0 10px 24px rgba(0, 0, 0, 0.55);
+   margin-bottom: 26px;
+}
+
+.profile-image:hover {
+   box-shadow:
+      0 0 0 5px #4a2d19,
+      0 0 0 6px rgba(201, 169, 106, 0.45),
+      0 14px 28px rgba(0, 0, 0, 0.6);
+}
+
+/* Nombre: título de obra, serif llenita */
+.profile-name {
+   font-family: 'Shippori Mincho B1', 'Yu Mincho', 'Hiragino Mincho ProN', Georgia, serif;
+   font-size: 34px;
+   font-weight: 700;
+   line-height: 1.2;
+   letter-spacing: 0.3px;
+   text-transform: none;
+   margin-bottom: 8px;
+}
+
+/* Usuario: discreto, espaciado */
+.profile-title {
+   order: 1;
+   font-size: 13px;
+   letter-spacing: 2.5px;
+   margin-bottom: 16px;
+   color: #e8c77a;
+   opacity: 0.8;
+}
+
+/* Descripción en dos niveles */
+.profile-description {
+   display: flex;
+   flex-direction: column;
+   gap: 6px;
+   margin-bottom: 18px;
+}
+
+.profile-role {
+   font-family: 'Shippori Mincho B1', 'Yu Mincho', 'Hiragino Mincho ProN', Georgia, serif;
+   font-size: 18px;
+   font-weight: 600;
+   line-height: 1.45;
+}
+
+.profile-degrees {
+   font-size: 13px;
+   line-height: 1.55;
+   opacity: 0.72;
+}
+
+/* Correo: pequeño, con ícono */
+.contact-email {
+   order: 2;
+   padding: 0 0 14px;
+   font-size: 13px;
+   font-weight: normal;
+}
+
+.contact-email a {
+   display: inline-flex;
+   align-items: center;
+   gap: 8px;
+   opacity: 0.8;
+   transition: opacity 0.2s ease;
+}
+
+.contact-email a:hover {
+   opacity: 1;
+}
+
+.contact-email i {
+   color: #e8c77a;
+}
+
+.profile-description,
+.profile-tags {
+   order: 3;
+}
+
+.profile > br {
+   display: none;
+}
+
+/* Etiquetas: tela de encuadernación, como los libros */
+.tag {
+   --cloth: #2c5069;
+   padding: 4px 12px;
+   border-radius: 3px;
+   font-size: 0.78rem;
+   letter-spacing: 0.3px;
+   color: #f6efe1;
+   background-color: var(--cloth);
+   background-image: linear-gradient(180deg,
+         color-mix(in srgb, var(--cloth), #fff 12%) 0%,
+         var(--cloth) 55%,
+         color-mix(in srgb, var(--cloth), #000 18%) 100%);
+   border: 1px solid color-mix(in srgb, #e8c77a, transparent 60%);
+   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+}
+
+.tag-color-1 { --cloth: #614083; background-color: var(--cloth); } /* morado */
+.tag-color-2 { --cloth: #1f5790; background-color: var(--cloth); } /* azul */
+.tag-color-3 { --cloth: #2f6544; background-color: var(--cloth); } /* verde */
+.tag-color-4 { --cloth: #963730; background-color: var(--cloth); } /* carmín */
+.tag-color-5 { --cloth: #9c5313; background-color: var(--cloth); } /* ámbar */
+
+@media (max-width: 480px) {
+   .profile-name {
+      font-size: 28px;
+   }
+
+   .profile-role {
+      font-size: 16px;
+   }
+}
+
+/* ==========================================================
+   Homogeneidad: tipografía unificada y controles en la paleta
+   (madera oscura + dorado + papel crema)
+   ========================================================== */
+
+:root {
+   --wood-dark: #4a2d19;
+   --wood-darker: #2e1b0e;
+   --gold: #e8c77a;
+   --paper: #f3ead6;
+   --serif: 'Shippori Mincho B1', 'Yu Mincho', 'Hiragino Mincho ProN', Georgia, serif;
+}
+
+/* Títulos en serif; mono solo para detalles pequeños */
+.section-header h2 {
+   font-family: var(--serif);
+   font-weight: 700;
+   letter-spacing: 0.5px;
+}
+
+.section-header i,
+.subsection-label i {
+   color: var(--gold);
+}
+
+.subsection-label {
+   color: var(--gold);
+   opacity: 0.75;
+}
+
+.footer {
+   font-family: var(--serif);
+   font-weight: 500;
+}
+
+.footer p,
+.footer a {
+   font-family: var(--serif);
+}
+
+.footer p:first-child {
+   opacity: 0.85;
+}
+
+/* Botones de las esquinas: madera oscura con borde e ícono dorado */
+.lang-toggle,
+.share-toggle {
+   background-color: var(--wood-dark);
+   background-image: linear-gradient(180deg, rgba(255, 225, 180, 0.12), rgba(0, 0, 0, 0.25));
+   border: 1px solid color-mix(in srgb, var(--gold), transparent 45%);
+   color: var(--gold);
+}
+
+.lang-toggle:hover,
+.share-toggle:hover {
+   background-color: color-mix(in srgb, var(--wood-dark), #fff 10%);
+}
+
+.lang-toggle-code {
+   background-color: var(--wood-darker);
+   color: var(--gold);
+   border: 1px solid color-mix(in srgb, var(--gold), transparent 55%);
+}
+
+.share-option {
+   background-color: var(--wood-dark);
+   color: var(--gold);
+   border: 1px solid color-mix(in srgb, var(--gold), transparent 55%);
+}
+
+.share-option i {
+   color: inherit;
+}
+
+.share-toast {
+   background-color: var(--wood-dark);
+   color: var(--paper);
+   border: 1px solid color-mix(in srgb, var(--gold), transparent 55%);
+}
+
+/* Menú de idiomas: papel crema con marco de madera */
+.lang-panel {
+   background-color: var(--paper);
+   box-shadow:
+      0 0 0 3px var(--wood-dark),
+      0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.lang-btn:hover,
+.lang-btn.active {
+   background-color: color-mix(in srgb, var(--paper), var(--wood-dark) 10%);
+}
+
+.lang-btn.active {
+   border-color: color-mix(in srgb, var(--wood-dark), transparent 50%);
+}
+
+.lang-btn-name {
+   color: var(--wood-darker);
+}
+
+/* QR: papel crema con marco de madera (sigue con buen contraste) */
+#qrCode {
+   background-color: var(--paper);
+   border-radius: 4px;
+   box-shadow:
+      0 0 0 4px var(--wood-dark),
+      0 0 0 5px color-mix(in srgb, var(--gold), transparent 50%),
+      0 6px 16px rgba(0, 0, 0, 0.5);
+}
+
+.qr-hint {
+   font-family: var(--serif);
+   color: var(--gold);
+   margin-top: 6px;
+}
+
+/* Panel de compartir: madera oscura en vez de blanco */
+.share-panel {
+   background-color: var(--wood-darker);
+   background-image: linear-gradient(180deg, rgba(255, 225, 180, 0.06), rgba(0, 0, 0, 0.2));
+   box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--gold), transparent 55%),
+      0 8px 20px rgba(0, 0, 0, 0.55);
+}
+
+.share-option,
+.share-option[data-share="whatsapp"],
+.share-option[data-share="facebook"],
+.share-option[data-share="x"] {
+   background-color: var(--wood-dark);
+   color: var(--gold);
+}
+
+.share-option i {
+   color: var(--gold);
+}
+
+/* Al pasar el cursor, un toque apagado del color de cada red */
+.share-option[data-share="whatsapp"]:hover { background-color: #2f6544; }
+.share-option[data-share="facebook"]:hover { background-color: #1f5790; }
+.share-option[data-share="x"]:hover        { background-color: #006e8e; }
+
+.share-option:hover i {
+   color: var(--paper);
 }

@@ -15,7 +15,7 @@
             width: 140,
             height: 140,
             colorDark: '#000000',
-            colorLight: '#ffffff',
+            colorLight: '#f3ead6',
             correctLevel: QRCode.CorrectLevel.M
          });
          rendered = true;

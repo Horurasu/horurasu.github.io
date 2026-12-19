@@ -93,8 +93,9 @@
       <span class="qr-hint">Escanea para compartir este perfil</span>
    </div>
 
-   <img src="/assets/background/florblanca.png" alt="" class="corner-flower corner-flower--fixed" aria-hidden="true" />
-   <span class="flower-quote flower-quote--fixed" aria-hidden="true">
+   <!-- flor de 2B (enlace a su perfil) ocultada temporalmente -->
+   <img src="/assets/background/florblanca.png" alt="" class="corner-flower corner-flower--fixed" aria-hidden="true" style="display:none" />
+   <span class="flower-quote flower-quote--fixed" aria-hidden="true" style="display:none">
       "Glory to mankind."
       <span class="flower-quote-author">— 2B, YoRHa</span>
    </span>
@@ -149,11 +150,12 @@
          <img src="/assets/perfil/1765515307327.jpeg" alt="Foto de Perfil" class="profile-image" />
          <h1 class="profile-name">Martín Joaquín Aguilar Muñoz</h1>
              <div class="contact-email">
-                <a href="mailto:martinaguilarjm@gmail.com">martinaguilarjm@gmail.com</a>
+                <a href="mailto:martinaguilarjm@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> martinaguilarjm@gmail.com</a>
          </div>
          <div class="profile-title">@HORURASU</div>
          <p class="profile-description">
-            Maestro en Innovación en Entornos Virtuales de Enseñanza Aprendizaje (MIEVEA) | Ingeniero en Software | Desarrollador de Tecnologías Inmersivas | Investigador en Tecnologías Inmersivas
+            <span class="profile-role">Desarrollador e Investigador en Tecnologías Inmersivas</span>
+            <span class="profile-degrees">Maestro en Innovación en Entornos Virtuales de Enseñanza Aprendizaje (MIEVEA) · Ingeniero en Software</span>
          </p>
          <br>
          <div class="profile-tags" id="profileTags">
@@ -215,6 +217,125 @@
          </div>
          </a>
 
+         <div class="shelf" aria-hidden="true"></div>
+
+         <a>
+         <div class="section-header research-header">
+            <h2><i class="fas fa-flask"></i> Investigación</h2>
+         </div>
+         </a>
+
+         <div class="subsection-label"><i class="fas fa-id-card"></i> <span class="profiles-label-text">Perfiles académicos</span></div>
+
+         <a href="https://scholar.google.es/citations?user=bMT2LS4AAAAJ&hl=es&authuser=1" class="link" target="_blank">
+         <div class="link-image">
+            <i class="fab fa-google google-icon"></i>
+         </div>
+         <div>
+            <div class="link-text">Google Scholar</div>
+            <div class="link-subtext" data-i18n="googleScholarSubtext">Citas y artículos</div>
+         </div>
+         </a>
+
+         <a href="https://www.researchgate.net/profile/Martin-Aguilar-Munoz" class="link" target="_blank">
+         <div class="link-image">
+            <i class="fab fa-researchgate researchgate-icon"></i>
+         </div>
+         <div>
+            <div class="link-text">ResearchGate</div>
+            <div class="link-subtext" data-i18n="researchgateSubtext">Publicaciones académicas</div>
+         </div>
+         </a>
+
+         <a href="https://upsrj.academia.edu/MartínJoaquínAguilarMuñoz" class="link" target="_blank">
+         <div class="link-image academia-icon">
+            <i class="fas fa-graduation-cap"></i>
+         </div>
+         <div>
+            <div class="link-text">Academia.edu</div>
+            <div class="link-subtext" data-i18n="academiaSubtext">Perfil académico</div>
+         </div>
+         </a>
+
+         <a href="https://orcid.org/0009-0003-5618-2261" class="link" target="_blank">
+         <div class="link-image">
+            <i class="fas fa-id-badge orcid-icon"></i>
+         </div>
+         <div>
+            <div class="link-text">ORCID</div>
+            <div class="link-subtext" data-i18n="orcidSubtext">0009-0003-5618-2261</div>
+         </div>
+         </a>
+
+         <a href="https://loop.frontiersin.org/people/3848613/overview?snsrc=2" class="link" target="_blank">
+         <div class="link-image loop-icon">
+            <i class="fas fa-infinity"></i>
+         </div>
+         <div>
+            <div class="link-text">Loop (Frontiers)</div>
+            <div class="link-subtext" data-i18n="loopSubtext">Perfil de investigador en Frontiers</div>
+         </div>
+         </a>
+
+         <a href="https://sciprofiles.com/profile/aguilarmunozmartinjoaquin" class="link" target="_blank">
+         <div class="link-image sciprofiles-icon">
+            <i class="fas fa-user-graduate"></i>
+         </div>
+         <div>
+            <div class="link-text">SciProfiles</div>
+            <div class="link-subtext" data-i18n="sciprofilesSubtext">Perfil de investigador en MDPI</div>
+         </div>
+         </a>
+
+         <!-- researchmap desactivado temporalmente -->
+         <div class="link link--soon" aria-disabled="true" style="display:none">
+         <div class="link-image researchmap-icon">
+            <i class="fas fa-map-marked-alt"></i>
+         </div>
+         <div>
+            <div class="link-text">researchmap</div>
+            <div class="link-subtext" data-i18n="researchmapSubtext">Base de datos de investigadores de Japón</div>
+         </div>
+         <span class="soon-badge">Próximamente</span>
+         </div>
+
+         <div class="shelf" aria-hidden="true"></div>
+
+         <div class="subsection-label"><i class="fas fa-university"></i> <span class="centers-label-text">Centros y laboratorios de investigación</span></div>
+
+         <a href="https://investigacion.umq.edu.mx/" class="link" target="_blank">
+         <div class="link-image umq-icon">
+            <i class="fas fa-university"></i>
+         </div>
+         <div>
+            <div class="link-text" data-i18n="umqResearchTitle">Área de Investigación UMQ</div>
+            <div class="link-subtext" data-i18n="umqResearchSubtext">Portal de investigación</div>
+         </div>
+         </a>
+
+         <a href="https://ciite.umq.edu.mx/" class="link" target="_blank">
+         <div class="link-image ciite-icon">
+            <i class="fas fa-microscope"></i>
+         </div>
+         <div>
+            <div class="link-text" data-i18n="ciiteTitle">Centro de Investigación en Innovación y Tecnología Educativa</div>
+            <div class="link-subtext" data-i18n="ciiteSubtext">CIITE – UMQ</div>
+         </div>
+         </a>
+
+         <div class="link link--soon" aria-disabled="true">
+         <div class="link-image tramvet-icon">
+            <i class="fas fa-vr-cardboard"></i>
+         </div>
+         <div>
+            <div class="link-text">TRAMVET</div>
+            <div class="link-subtext" data-i18n="tramvetSubtext">Laboratorio TRAMVET – UPSRJ</div>
+         </div>
+         <span class="soon-badge">Próximamente</span>
+         </div>
+
+         <div class="shelf" aria-hidden="true"></div>
+
          <a>
          <div class="section-header programming-header">
             <h2><i class="fas fa-code"></i> Programación</h2>
@@ -241,153 +362,7 @@
             </div>
          </a>
 
-         <a>
-         <div class="section-header research-header">
-            <h2><i class="fas fa-flask"></i> Investigación</h2>
-         </div>
-         </a>
-
-         <div class="subsection-label"><i class="fas fa-id-card"></i> <span class="profiles-label-text">Perfiles académicos</span></div>
-
-         <a href="https://www.researchgate.net/profile/Martin-Aguilar-Munoz" class="link" target="_blank">
-         <div class="link-image">
-            <i class="fab fa-researchgate researchgate-icon"></i>
-         </div>
-         <div>
-            <div class="link-text">ResearchGate</div>
-            <div class="link-subtext" data-i18n="researchgateSubtext">Publicaciones académicas</div>
-         </div>
-         </a>
-
-         <a href="https://scholar.google.es/citations?user=bMT2LS4AAAAJ&hl=es&authuser=1" class="link" target="_blank">
-         <div class="link-image">
-            <i class="fab fa-google google-icon"></i>
-         </div>
-         <div>
-            <div class="link-text">Google Scholar</div>
-            <div class="link-subtext" data-i18n="googleScholarSubtext">Citas y artículos</div>
-         </div>
-         </a>
-
-         <a href="https://upsrj.academia.edu/MartínJoaquínAguilarMuñoz" class="link" target="_blank">
-         <div class="link-image academia-icon">
-            <i class="fas fa-graduation-cap"></i>
-         </div>
-         <div>
-            <div class="link-text">Academia.edu</div>
-            <div class="link-subtext" data-i18n="academiaSubtext">Perfil académico</div>
-         </div>
-         </a>
-
-         <a href="https://orcid.org/0009-0003-5618-2261" class="link" target="_blank">
-         <div class="link-image">
-            <i class="fas fa-id-badge orcid-icon"></i>
-         </div>
-         <div>
-            <div class="link-text">ORCID</div>
-            <div class="link-subtext" data-i18n="orcidSubtext">0009-0003-5618-2261</div>
-         </div>
-         </a>
-
-         <div class="link link--soon" aria-disabled="true">
-         <div class="link-image researchmap-icon">
-            <i class="fas fa-map-marked-alt"></i>
-         </div>
-         <div>
-            <div class="link-text">researchmap</div>
-            <div class="link-subtext" data-i18n="researchmapSubtext">Base de datos de investigadores de Japón</div>
-         </div>
-         <span class="soon-badge">Próximamente</span>
-         </div>
-
-         <div class="subsection-label"><i class="fas fa-university"></i> <span class="centers-label-text">Centros y laboratorios de investigación</span></div>
-
-         <a href="https://investigacion.umq.edu.mx/" class="link" target="_blank">
-         <div class="link-image umq-icon">
-            <i class="fas fa-university"></i>
-         </div>
-         <div>
-            <div class="link-text">Investigación UMQ</div>
-            <div class="link-subtext" data-i18n="umqResearchSubtext">Portal de investigación</div>
-         </div>
-         </a>
-
-         <a href="https://ciite.umq.edu.mx/" class="link" target="_blank">
-         <div class="link-image ciite-icon">
-            <i class="fas fa-microscope"></i>
-         </div>
-         <div>
-            <div class="link-text">CIITE UMQ</div>
-            <div class="link-subtext" data-i18n="ciiteSubtext">Centro de investigación CIITE</div>
-         </div>
-         </a>
-
-         <div class="link link--soon" aria-disabled="true">
-         <div class="link-image tramvet-icon">
-            <i class="fas fa-vr-cardboard"></i>
-         </div>
-         <div>
-            <div class="link-text">TRAMVET</div>
-            <div class="link-subtext" data-i18n="tramvetSubtext">Laboratorio TRAMVET – UPSRJ</div>
-         </div>
-         <span class="soon-badge">Próximamente</span>
-         </div>
-
-         <div class="subsection-label"><i class="fas fa-newspaper"></i> <span class="publications-label-text">Publicaciones destacadas</span></div>
-
-         <div class="pub-list" id="pubList">
-            <a class="pub-card" href="https://doi.org/10.51094/jxiv.6404" target="_blank">
-               <div class="article-header">
-                  <i class="fas fa-file-alt article-icon"></i>
-                  <div class="article-title">AI as a Mirror: Designing for Judgment and Authorship in Academic Writing</div>
-               </div>
-               <div class="article-meta">Jxiv (JST Preprint Server, Japón) &middot; 2026</div>
-               <div class="article-authors">Martin Joaquin Aguilar Muñoz, Christian Jonathan Angel Rueda, Ricardo Rivera Carrillo</div>
-               <div class="article-footer">
-                  <span class="article-cta"><span class="article-cta-text">Ver publicación</span> <i class="fas fa-external-link-alt"></i></span>
-                  <span class="venue-badge">
-                     <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/flags/4x3/jp.svg" alt="Japón" />
-                     <span>日本</span>
-                  </span>
-               </div>
-            </a>
-
-            <a class="pub-card" href="https://doi.org/10.57460/vconf.2025.0_136" target="_blank">
-               <div class="article-header">
-                  <i class="fas fa-file-alt article-icon"></i>
-                  <div class="article-title">Unimodal vs. Intermodal Paradigms in Algorithms: Compensating for Kinaesthetic Absence in EDIT for Programming</div>
-               </div>
-               <div class="article-meta">バーチャル学会2025 (Sociedad Virtual, Japón) &middot; 2025</div>
-               <div class="article-authors">Martin Joaquin Aguilar Muñoz, Christian Jonathan Angel Rueda, Ricardo Rivera Carrillo</div>
-               <div class="article-footer">
-                  <span class="article-cta"><span class="article-cta-text">Ver publicación</span> <i class="fas fa-external-link-alt"></i></span>
-                  <span class="venue-badge">
-                     <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/flags/4x3/jp.svg" alt="Japón" />
-                     <span>日本</span>
-                  </span>
-               </div>
-            </a>
-
-            <a class="pub-card" href="https://doi.org/10.3991/ijet.v21i02.61361" target="_blank">
-               <div class="article-header">
-                  <i class="fas fa-file-alt article-icon"></i>
-                  <div class="article-title">Inclusive Virtual Worlds for Differentiating Programming Language Syntax: An Action Research Approach</div>
-               </div>
-               <div class="article-meta">International Journal of Emerging Technologies in Learning (iJET) &middot; 2026</div>
-               <div class="article-authors">M. J. Aguilar Muñoz, C. J. Ángel Rueda, A. Escudero-Nahón, S. L. Canchola Magdaleno, F. A. Torres-Espriú, R. Chaparro-Sánchez</div>
-               <span class="article-cta"><span class="article-cta-text">Ver publicación</span> <i class="fas fa-external-link-alt"></i></span>
-            </a>
-
-            <a class="pub-card" href="https://doi.org/10.3991/itdaf.v4i2.61305" target="_blank">
-               <div class="article-header">
-                  <i class="fas fa-file-alt article-icon"></i>
-                  <div class="article-title">3D Virtual Worlds as Educational Spaces: Analysis of Uses and Affordances</div>
-               </div>
-               <div class="article-meta">IETI Transactions on Data Analysis and Forecasting (iTDAF) &middot; 2026</div>
-               <div class="article-authors">M. J. Aguilar Muñoz, C. J. Angel Rueda, A. Escudero-Nahón, R. Chaparro-Sánchez</div>
-               <span class="article-cta"><span class="article-cta-text">Ver publicación</span> <i class="fas fa-external-link-alt"></i></span>
-            </a>
-         </div>
+         <div class="shelf" aria-hidden="true"></div>
       </div>
 
       <div class="seigaiha-divider"></div>
