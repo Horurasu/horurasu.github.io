@@ -1,0 +1,1242 @@
+/* ==========================================================
+   Sistema de diseño NieR
+   1 variables · 2 base · 3 tipografía · 4 separadores
+   5 selección (enlaces, botones) · 6 paneles y tarjetas
+   7 formularios y tablas · 8 barra superior · 9 pantalla de título · 10 página
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
+
+/* ---------- 1 · Variables ---------- */
+:root {
+   /* Color */
+   --nier-bg: #d1cdb7;
+   --nier-bg-deep: #c8c2aa;
+   --nier-surface: #e6e2d1;         /* blanco hueso: superficies elevadas */
+   --nier-ink: #454138;             /* marcos y selección */
+   --nier-ink-deep: #2e2b25;        /* texto principal */
+   --nier-ink-soft: #38342c;        /* texto secundario */
+   --nier-on-ink: #d1cdb7;          /* texto sobre fondo invertido */
+   --nier-black: #11100e;           /* solo bandas finas */
+   --nier-accent: #cd664d;          /* rombo activo, foco, marcador, "Próximamente" */
+   --nier-accent-ink: #86321f;      /* el mismo rojo, legible como texto */
+   --nier-line: rgba(69, 65, 56, 0.8);
+   --nier-line-faint: rgba(69, 65, 56, 0.25);
+   /* beige oscurecido con la tinta, casi opaco para que el fondo solo
+      se insinúe y ningún botón quede partido en dos tonos */
+   --nier-fill: rgba(173, 168, 147, 0.94);
+
+   /* Tipografía */
+   --nier-font: 'Jost', 'Futura', 'ITC Avant Garde Gothic', 'Century Gothic',
+      'Hiragino Sans', 'Noto Sans JP', 'Noto Sans SC', 'Noto Sans Devanagari', sans-serif;
+   --nier-track-title: 0.14em;
+   --nier-track-label: 0.18em;
+   --nier-track-text: 0.02em;
+
+   /* Forma y ritmo */
+   --nier-border: 1px solid var(--nier-line);
+   /* Escala de espaciado: todo margen, relleno o separación sale de aquí */
+   --s1: 8px;
+   --s2: 16px;
+   --s3: 24px;
+   --s4: 40px;
+   --s5: 64px;
+
+   --nier-gutter: max(20px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));   /* aire lateral de la página */
+   --nier-max: 720px;               /* ancho único de toda la página */
+   --nier-width: min(100% - 2 * var(--nier-gutter), var(--nier-max));
+   /* distancia de la pantalla a la columna: alinea la barra con ella */
+   --nier-side: max(var(--nier-gutter), 50% - var(--nier-max) / 2);
+   --nier-bar: calc(68px + env(safe-area-inset-top, 0px));   /* alto de la barra fija */
+
+   /* Eje común de títulos, subtítulos y tarjetas:
+      relleno | rombo | icono | texto */
+   --nier-pad: 16px;
+   --nier-mark: 10px;
+   --nier-icon: 24px;
+   --nier-col: var(--s1);          /* separación entre esas columnas */
+
+   --nier-diamond: var(--nier-mark);
+   --nier-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+   --nier-time: 320ms;
+}
+
+/* ---------- 2 · Base ---------- */
+*,
+*::before,
+*::after {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+}
+
+body {
+   min-height: 100vh;
+   position: relative;
+   overflow-x: clip;
+   background-color: var(--nier-bg);
+   color: var(--nier-ink-deep);
+   font-family: var(--nier-font);
+   font-size: 16px;
+   line-height: 1.6;
+   letter-spacing: var(--nier-track-text);
+}
+
+button,
+input,
+select,
+textarea {
+   font: inherit;
+   letter-spacing: inherit;
+   color: inherit;
+}
+
+a {
+   color: inherit;
+}
+
+::selection {
+   background-color: var(--nier-ink);
+   color: var(--nier-on-ink);
+}
+
+:focus-visible {
+   outline: 2px solid var(--nier-accent);
+   outline-offset: 4px;
+}
+
+/* Única capa de fondo, fija y detrás de todo: viñeta, retícula, luna y
+   alcatraces. 100lvh evita huecos al ocultarse la barra del navegador. */
+.background {
+   position: fixed;
+   inset: 0;
+   height: 100vh;
+   height: 100lvh;
+   z-index: 0;
+   overflow: hidden;
+   pointer-events: none;
+   background:
+      radial-gradient(ellipse 85% 85% at center, transparent 55%, rgba(69, 65, 56, 0.16)),
+      linear-gradient(rgba(69, 65, 56, 0.04) 1px, transparent 1px) 0 0 / 6px 6px,
+      linear-gradient(90deg, rgba(69, 65, 56, 0.04) 1px, transparent 1px) 0 0 / 6px 6px,
+      var(--nier-bg);
+}
+
+/* Luna: anclada al inicio de la página, tras el nombre */
+.bg-moon {
+   --moon: clamp(190px, 54vw, 340px);
+   position: absolute;
+   top: calc(var(--nier-bar) + var(--s2));
+   left: min(50% - var(--moon) * 0.12, 100% - var(--moon) - var(--s2));
+   z-index: 0;
+   width: var(--moon);
+   height: var(--moon);
+   opacity: 0.42;
+   pointer-events: none;
+}
+
+.moon-seas {
+   fill: var(--nier-ink);
+   opacity: 0.045;
+}
+
+.moon-ring {
+   fill: none;
+   stroke: var(--nier-ink);
+   stroke-opacity: 0.16;
+}
+
+/* Alcatraces: solo en las esquinas inferiores, el ramo derecho más bajo.
+   La misma composición en todos los tamaños, solo reescalada. */
+.bg-callas {
+   --callas: clamp(112px, 30vw, 170px);
+   position: absolute;
+   bottom: 0;
+   width: var(--callas);
+   height: auto;
+   opacity: 0.42;
+}
+
+/* Se desvanecen hacia la orilla y hacia abajo: sin corte brusco */
+.bg-callas--left {
+   --fade: to right;
+   left: 0;
+}
+
+.bg-callas--right {
+   --fade: to left;
+   right: 0;
+   width: calc(var(--callas) * 0.86);
+}
+
+.bg-callas {
+   -webkit-mask-image: linear-gradient(var(--fade), transparent, #000 26%), linear-gradient(to top, transparent, #000 20%);
+   -webkit-mask-composite: source-in;
+   mask-image: linear-gradient(var(--fade), transparent, #000 26%), linear-gradient(to top, transparent, #000 20%);
+   mask-composite: intersect;
+}
+
+.calla-stem {
+   fill: none;
+   stroke: url(#cStem);
+   stroke-linecap: round;
+}
+
+.calla-rib,
+.calla-vein {
+   fill: none;
+   stroke: #f0ecdc;
+   stroke-opacity: 0.32;
+   stroke-width: 1;
+   stroke-linecap: round;
+}
+
+.calla-vein {
+   stroke: #8f8a6c;
+}
+
+/* Desde aquí caben en los márgenes, sin tocar la columna */
+@media (min-width: 1000px) {
+   .bg-callas {
+      --callas: min(330px, (100vw - var(--nier-max)) / 2 - var(--s3));
+      opacity: 0.62;
+   }
+}
+
+/* Por debajo comparten ancho con la columna: más tenues, y las tarjetas
+   translúcidas dejan que se insinúen */
+@media (max-width: 999px) {
+   :root {
+      --nier-fill: rgba(173, 168, 147, 0.86);
+   }
+
+   .bg-callas {
+      --callas: clamp(140px, 45vw, 260px);
+      /* 100lvh - 100dvh: sigue dentro de la pantalla aunque la barra
+         del navegador esté visible */
+      bottom: calc(100lvh - 100dvh);
+      opacity: 0.28;
+      filter: contrast(1.5) saturate(1.5);
+   }
+
+   .links-container > .link {
+      -webkit-backdrop-filter: blur(2px);
+      backdrop-filter: blur(2px);
+   }
+
+   .subsection-label {
+      background-color: rgba(230, 226, 209, 0.88);
+   }
+}
+
+@media (max-width: 640px) {
+   .bg-moon {
+      position: fixed;
+   }
+}
+
+.overlay {
+   display: none;
+}
+
+/* ---------- 3 · Tipografía ---------- */
+.profile-name,
+.section-header h2,
+.nier-title {
+   font-weight: 400;
+   line-height: 1.2;
+   letter-spacing: var(--nier-track-title);
+   text-transform: uppercase;
+}
+
+.subsection-label,
+.profile-title,
+.nier-label {
+   font-size: 13px;
+   font-weight: 500;
+   letter-spacing: var(--nier-track-label);
+   text-transform: uppercase;
+   color: var(--nier-ink-soft);
+}
+
+/* El tracking amplio separa mal las letras en devanagari */
+:lang(hi) {
+   letter-spacing: normal;
+}
+
+/* ---------- 4 · Separadores: línea fina con rombo central ---------- */
+.seigaiha-divider,
+.shelf,
+.nier-divider {
+   position: relative;
+   height: 9px;
+   background: linear-gradient(var(--nier-line), var(--nier-line)) center / 100% 1px no-repeat;
+}
+
+.seigaiha-divider::after,
+.shelf::after,
+.nier-divider::after {
+   content: "";
+   position: absolute;
+   top: 50%;
+   left: 50%;
+   width: 7px;
+   height: 7px;
+   transform: translate(-50%, -50%) rotate(45deg);
+   background-color: var(--nier-bg);
+   border: 1px solid var(--nier-ink);
+}
+
+.seigaiha-divider {
+   margin: var(--s3) 0;
+}
+
+.shelf {
+   margin: var(--s1) 0;
+}
+
+/* ---------- 5 · Selección ----------
+   Reposo: relleno tenue. Hover, foco o .is-selected: fondo oscuro,
+   rombo a la izquierda y dos líneas finas que se extienden. */
+.link,
+.nier-btn {
+   position: relative;
+   isolation: isolate;
+   background-color: var(--nier-fill);
+   border: 1px solid var(--nier-line);
+   border-left: 4px solid var(--nier-ink);
+   color: var(--nier-ink-deep);
+   text-decoration: none;
+   transition: background-color var(--nier-time) var(--nier-ease),
+      color var(--nier-time) var(--nier-ease);
+}
+
+.link {
+   display: flex;
+   align-items: center;
+   gap: var(--nier-col);
+   min-height: 56px;
+   padding: var(--s1) var(--nier-pad);
+   padding-left: calc(var(--nier-pad) - 4px + var(--nier-mark) + var(--nier-col));   /* -4px: barra izquierda */
+}
+
+.link::before,
+.nier-btn::before {
+   content: "";
+   position: absolute;
+   top: 50%;
+   left: calc(var(--nier-pad) - 4px);
+   width: var(--nier-diamond);
+   height: var(--nier-diamond);
+   transform: translateY(-50%) rotate(45deg) scale(0.4);
+   background-color: var(--nier-accent);
+   opacity: 0;
+   transition: opacity var(--nier-time) var(--nier-ease),
+      transform var(--nier-time) var(--nier-ease);
+}
+
+.link::after,
+.nier-btn::after {
+   content: "";
+   position: absolute;
+   inset: -4px -14px;
+   border-top: 1px solid var(--nier-ink);
+   border-bottom: 1px solid var(--nier-ink);
+   transform: scaleX(0);
+   transform-origin: left;
+   pointer-events: none;
+   transition: transform var(--nier-time) var(--nier-ease);
+}
+
+.link:not(.link--soon):hover,
+.link:not(.link--soon):active,
+.link:focus-visible,
+.link.is-selected,
+.nier-btn:not(:disabled):hover,
+.nier-btn:not(:disabled):active,
+.nier-btn:focus-visible,
+.nier-btn.is-selected {
+   background-color: var(--nier-ink);
+   color: var(--nier-on-ink);
+}
+
+.link:not(.link--soon):hover::before,
+.link:not(.link--soon):active::before,
+.link:focus-visible::before,
+.link.is-selected::before,
+.nier-btn:not(:disabled):hover::before,
+.nier-btn:not(:disabled):active::before,
+.nier-btn:focus-visible::before,
+.nier-btn.is-selected::before {
+   opacity: 1;
+   transform: translateY(-50%) rotate(45deg) scale(1);
+}
+
+.link:not(.link--soon):hover::after,
+.link:not(.link--soon):active::after,
+.link:focus-visible::after,
+.link.is-selected::after,
+.nier-btn:not(:disabled):hover::after,
+.nier-btn:not(:disabled):active::after,
+.nier-btn:focus-visible::after,
+.nier-btn.is-selected::after {
+   transform: scaleX(1);
+}
+
+.link:focus-visible,
+.nier-btn:focus-visible {
+   outline-offset: 6px;
+}
+
+.link > div:not(.link-image) {
+   flex: 1;
+   min-width: 0;
+}
+
+.link-image {
+   flex: 0 0 var(--nier-icon);
+   text-align: center;
+   font-size: 18px;
+   line-height: 1;
+}
+
+.link-text {
+   font-size: 17px;
+   line-height: 1.3;
+   letter-spacing: 0.05em;
+   overflow-wrap: anywhere;
+}
+
+.link-subtext {
+   font-size: 13px;
+   line-height: 1.4;
+   color: var(--nier-ink-soft);
+   overflow-wrap: anywhere;
+   transition: color var(--nier-time) var(--nier-ease);
+}
+
+.link:not(.link--soon):hover .link-subtext,
+.link:not(.link--soon):active .link-subtext,
+.link:focus-visible .link-subtext,
+.link.is-selected .link-subtext {
+   color: inherit;
+}
+
+/* No disponible todavía: solo contorno, sin selección */
+.link--soon {
+   border-style: dashed;
+   border-left-style: solid;
+   border-left-color: var(--nier-line);
+   color: var(--nier-ink-soft);
+   cursor: default;
+}
+
+.soon-badge,
+.tag,
+.venue-badge {
+   padding: 4px var(--s1);
+   border: var(--nier-border);
+   font-size: 12px;
+   letter-spacing: 0.08em;
+}
+
+.soon-badge {
+   border-color: var(--nier-accent);
+   background-color: var(--nier-accent);
+   color: var(--nier-black);
+   font-weight: 500;
+   white-space: nowrap;
+}
+
+/* Botones */
+.nier-btn {
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   gap: var(--s1);
+   min-height: 44px;
+   padding: var(--s1) var(--s3) var(--s1) var(--s4);
+   border-color: var(--nier-ink);
+   letter-spacing: 0.08em;
+   cursor: pointer;
+}
+
+.nier-btn:disabled {
+   border-style: dashed;
+   border-color: var(--nier-line);
+   color: var(--nier-ink-soft);
+   cursor: not-allowed;
+}
+
+/* Rojo: solo alertas y acciones destructivas */
+.nier-btn--danger {
+   border-color: var(--nier-accent-ink);
+   color: var(--nier-accent-ink);
+}
+
+.nier-btn--danger:not(:disabled):hover,
+.nier-btn--danger:focus-visible,
+.nier-btn--danger.is-selected {
+   background-color: var(--nier-accent-ink);
+}
+
+/* ---------- 6 · Paneles y tarjetas: marco de doble línea ---------- */
+.lang-panel,
+.share-panel,
+.qr-panel,
+.pub-card,
+.nier-panel {
+   background-color: var(--nier-surface);
+   border: 1px solid var(--nier-ink);
+   box-shadow: inset 0 0 0 3px var(--nier-surface), inset 0 0 0 4px var(--nier-line);
+   color: var(--nier-ink);
+}
+
+.nier-panel {
+   padding: var(--s3);
+}
+
+.nier-panel-header {
+   position: relative;
+   padding-bottom: var(--s2);
+   border-bottom: 1px solid var(--nier-ink);
+}
+
+.nier-panel-header::after {
+   content: "";
+   position: absolute;
+   left: 0;
+   bottom: -4px;
+   width: 7px;
+   height: 7px;
+   transform: rotate(45deg);
+   background-color: var(--nier-accent);
+}
+
+/* Título de sección: barra invertida con rombo rojo */
+.section-header {
+   display: flex;
+   align-items: center;
+   gap: var(--nier-col);
+   min-height: 56px;
+   padding: var(--s2) var(--nier-pad);
+   background-color: var(--nier-ink-deep);
+   color: var(--nier-on-ink);
+}
+
+.section-header::before {
+   content: "";
+   flex: none;
+   width: var(--nier-mark);
+   height: var(--nier-mark);
+   transform: rotate(45deg);
+   background-color: var(--nier-accent);
+}
+
+.section-header h2 {
+   display: flex;
+   align-items: center;
+   gap: var(--nier-col);
+   min-width: 0;
+   font-size: clamp(1.1rem, 1rem + 0.6vw, 1.4rem);
+}
+
+.section-header i,
+.subsection-label i {
+   flex: none;
+   width: var(--nier-icon);
+   text-align: center;
+}
+
+.section-header i {
+   font-size: 0.85em;
+}
+
+/* Subtítulo: la misma barra en versión clara */
+.subsection-label {
+   display: flex;
+   align-items: center;
+   gap: var(--nier-col);
+   min-height: 40px;
+   padding: var(--s1) var(--nier-pad);
+   padding-left: calc(var(--nier-pad) + var(--nier-mark) + var(--nier-col));
+   background-color: var(--nier-surface);
+   border-bottom: 2px solid var(--nier-ink-deep);
+   color: var(--nier-ink-deep);
+}
+
+.pub-list {
+   display: flex;
+   flex-direction: column;
+   gap: var(--s2);
+}
+
+.pub-card {
+   display: flex;
+   flex-direction: column;
+   padding: var(--nier-pad);
+   text-decoration: none;
+   transition: background-color var(--nier-time) var(--nier-ease),
+      color var(--nier-time) var(--nier-ease);
+}
+
+.pub-card:hover,
+.pub-card:focus-visible {
+   background-color: var(--nier-ink);
+   box-shadow: inset 0 0 0 3px var(--nier-ink), inset 0 0 0 4px var(--nier-line);
+   color: var(--nier-on-ink);
+}
+
+.article-header,
+.article-footer,
+.article-cta,
+.venue-badge {
+   display: flex;
+   align-items: center;
+   gap: var(--s1);
+}
+
+.article-header {
+   align-items: flex-start;
+}
+
+.article-footer {
+   justify-content: space-between;
+   margin-top: var(--s2);
+}
+
+.article-title {
+   font-weight: 500;
+}
+
+.article-meta {
+   font-size: 14px;
+   font-style: italic;
+}
+
+.article-authors,
+.article-cta {
+   font-size: 14px;
+}
+
+.venue-badge img {
+   width: 18px;
+}
+
+/* Aviso */
+.nier-alert {
+   padding: var(--s1) var(--s2);
+   border: 1px solid var(--nier-accent);
+   border-left-width: 5px;
+   color: var(--nier-accent-ink);
+}
+
+/* ---------- 7 · Formularios y tablas ---------- */
+.nier-field {
+   display: block;
+   width: 100%;
+   min-height: 44px;
+   padding: var(--s1) var(--s2);
+   border: 1px solid var(--nier-ink);
+   border-radius: 0;
+   background-color: var(--nier-surface);
+}
+
+.nier-field::placeholder {
+   color: var(--nier-ink-soft);
+   opacity: 1;
+}
+
+.nier-field[aria-invalid="true"] {
+   border-color: var(--nier-accent-ink);
+}
+
+.nier-table {
+   width: 100%;
+   border-collapse: collapse;
+   text-align: left;
+}
+
+.nier-table th {
+   padding: var(--s1) var(--s2);
+   border-bottom: 1px solid var(--nier-ink);
+   font-size: 13px;
+   font-weight: 500;
+   letter-spacing: 0.1em;
+   text-transform: uppercase;
+}
+
+.nier-table td {
+   padding: var(--s1) var(--s2);
+   border-bottom: 1px solid var(--nier-line-faint);
+}
+
+.nier-table tbody tr {
+   transition: background-color var(--nier-time) var(--nier-ease),
+      color var(--nier-time) var(--nier-ease);
+}
+
+.nier-table tbody tr:hover,
+.nier-table tbody tr.is-selected {
+   background-color: var(--nier-ink);
+   color: var(--nier-on-ink);
+}
+
+/* ---------- 8 · Barra superior ----------
+   Fija al hacer scroll. Al ser sticky ocupa su sitio en el flujo, y
+   scroll-margin evita que tape anclas o elementos enfocados. */
+.section-header,
+.link,
+.contact-email a,
+.footer a {
+   scroll-margin-top: calc(var(--nier-bar) + var(--s3));
+}
+
+.title-screen,
+.container {
+   position: relative;
+   z-index: 1;
+   width: var(--nier-width);
+   margin-inline: auto;
+}
+
+.top-bar {
+   position: sticky;
+   top: 0;
+   z-index: 20;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   height: var(--nier-bar);
+   padding-top: env(safe-area-inset-top, 0px);
+   padding-inline: var(--nier-side);
+   border-top: 3px solid var(--nier-black);
+   border-bottom: var(--nier-border);
+   background-color: rgba(209, 205, 183, 0.9);
+   -webkit-backdrop-filter: blur(6px);
+   backdrop-filter: blur(6px);
+}
+
+.lang-toggle,
+.share-toggle,
+.share-option {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   width: 44px;
+   height: 44px;
+   border: 2px solid var(--nier-ink);
+   background-color: var(--nier-surface);
+   color: var(--nier-ink-deep);
+   cursor: pointer;
+   transition: background-color var(--nier-time) var(--nier-ease),
+      color var(--nier-time) var(--nier-ease);
+}
+
+.lang-toggle,
+.share-toggle {
+   flex: none;
+}
+
+.lang-toggle {
+   width: auto;
+   gap: var(--s1);
+   padding: 0 var(--s2);
+}
+
+:is(.lang-toggle, .share-toggle, .share-option):is(:hover, :active, :focus-visible, [aria-expanded="true"]),
+.lang-btn:is(:hover, :active, :focus-visible, .active),
+:is(.contact-email, .footer) a:is(:hover, :active, :focus-visible) {
+   background-color: var(--nier-ink);
+   color: var(--nier-on-ink);
+}
+
+.lang-toggle-flag,
+.lang-btn img {
+   width: 22px;
+   height: 16px;
+   object-fit: cover;
+   filter: sepia(0.5) saturate(0.55);
+}
+
+.lang-toggle-code {
+   font-size: 14px;
+   letter-spacing: 0.1em;
+}
+
+.lang-panel,
+.share-panel,
+.qr-panel {
+   position: absolute;
+   top: calc(100% + var(--s1));
+   opacity: 0;
+   visibility: hidden;   /* cerrado: tampoco recibe foco de teclado */
+   transition: opacity var(--nier-time) var(--nier-ease),
+      visibility var(--nier-time);
+}
+
+.lang-panel.open,
+.share-panel.open,
+.qr-panel.open {
+   opacity: 1;
+   visibility: visible;
+   transition: opacity var(--nier-time) var(--nier-ease);
+}
+
+.lang-panel {
+   left: var(--nier-side);
+   max-height: calc(100vh - var(--nier-bar) - var(--s3));
+   max-height: calc(100dvh - var(--nier-bar) - var(--s3));
+   overflow-y: auto;
+   padding: var(--s1);
+}
+
+.language-selector {
+   display: flex;
+   flex-direction: column;
+   gap: 2px;
+   min-width: 200px;
+}
+
+.lang-btn {
+   display: flex;
+   align-items: center;
+   gap: var(--s1);
+   min-height: 44px;
+   padding: var(--s1) var(--s2);
+   border: 0;
+   background-color: transparent;
+   text-align: left;
+   cursor: pointer;
+   transition: background-color var(--nier-time) var(--nier-ease),
+      color var(--nier-time) var(--nier-ease);
+}
+
+.lang-btn:focus-visible {
+   outline-offset: -2px;
+}
+
+.lang-btn.active::after {
+   content: "";
+   width: 7px;
+   height: 7px;
+   margin-left: auto;
+   transform: rotate(45deg);
+   background-color: var(--nier-accent);
+}
+
+/* Columna del ancho del botón, pegada a su esquina */
+.share-panel {
+   right: calc(var(--nier-side) - 9px);
+   display: flex;
+   flex-direction: column;
+   gap: var(--s1);
+   padding: var(--s1);
+}
+
+.qr-toggle {
+   display: none;
+}
+
+.share-toast {
+   position: absolute;
+   top: calc(100% + var(--s1));
+   right: var(--nier-side);
+   padding: var(--s1) var(--s2);
+   background-color: var(--nier-ink);
+   color: var(--nier-on-ink);
+   font-size: 14px;
+   opacity: 0;
+   pointer-events: none;
+   transition: opacity var(--nier-time) var(--nier-ease);
+}
+
+.share-toast.visible {
+   opacity: 1;
+}
+
+/* Popover en la esquina de "compartir" */
+.qr-panel {
+   position: fixed;
+   top: calc(var(--nier-bar) + var(--s1));
+   right: var(--nier-side);
+   z-index: 15;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: var(--s1);
+   padding: var(--s1) var(--s1) var(--s2);
+}
+
+.qr-close {
+   align-self: flex-end;
+   width: 44px;
+   height: 44px;
+   border: 0;
+   background-color: transparent;
+   color: var(--nier-ink-deep);
+   font-size: 28px;
+   line-height: 1;
+   cursor: pointer;
+   transition: background-color var(--nier-time) var(--nier-ease),
+      color var(--nier-time) var(--nier-ease);
+}
+
+.qr-close:is(:hover, :active, :focus-visible) {
+   background-color: var(--nier-ink);
+   color: var(--nier-on-ink);
+}
+
+.qr-close:focus-visible {
+   outline-offset: -2px;
+}
+
+#qrCode {
+   line-height: 0;
+}
+
+#qrCode :is(canvas, img) {
+   width: 108px;
+   height: 108px;
+}
+
+.qr-hint {
+   width: 150px;
+   margin-inline: var(--s2);
+   font-size: 12px;
+   line-height: 1.35;
+   text-align: center;
+}
+
+/* Flor de 2B: oculta desde el HTML; estilos listos si se reactiva */
+.corner-flower--fixed {
+   width: 60px;
+   cursor: pointer;
+}
+
+.flower-quote--fixed {
+   font-size: 13px;
+}
+
+/* ---------- 9 · Pantalla de título ---------- */
+.title-screen {
+   display: grid;
+   padding-block: var(--s4);
+}
+
+.title-content {
+   min-width: 0;
+}
+
+.profile {
+   display: flex;
+   flex-direction: column;
+   align-items: flex-start;
+   gap: var(--s1);
+}
+
+.profile > br {
+   display: none;
+}
+
+.profile-image {
+   width: clamp(96px, 14vw, 128px);
+   height: clamp(96px, 14vw, 128px);
+   margin-bottom: var(--s2);
+   padding: 3px;
+   object-fit: cover;
+   border: 1px solid var(--nier-ink);
+   background-color: var(--nier-surface);
+   filter: sepia(0.25) saturate(0.8);
+}
+
+.profile-name {
+   font-size: clamp(1.3rem, 0.72rem + 3.4vw, 3.25rem);
+   line-height: 1.14;
+   text-wrap: balance;
+}
+
+.profile-title {
+   order: 1;
+}
+
+.contact-email {
+   order: 2;
+   max-width: 100%;
+   font-size: clamp(0.9rem, 0.85rem + 0.2vw, 1rem);
+}
+
+.contact-email a,
+.footer a {
+   display: inline-flex;
+   align-items: center;
+   min-height: 44px;
+   padding: 0 var(--s1);
+   text-decoration: underline;
+   text-decoration-color: var(--nier-line);
+   text-underline-offset: 5px;
+   transition: background-color var(--nier-time) var(--nier-ease),
+      color var(--nier-time) var(--nier-ease);
+}
+
+.contact-email a {
+   margin-left: calc(-1 * var(--s1));
+   overflow-wrap: anywhere;
+}
+
+.contact-email i {
+   margin-right: var(--s1);
+}
+
+.profile-description,
+.profile-tags {
+   order: 3;
+}
+
+.profile-role,
+.profile-degrees {
+   display: block;
+}
+
+.profile-role {
+   font-size: clamp(1.05rem, 1rem + 0.25vw, 1.2rem);
+   line-height: 1.4;
+}
+
+.profile-degrees {
+   margin-top: 4px;
+   font-size: 15px;
+   color: var(--nier-ink-soft);
+}
+
+.profile-tags {
+   display: flex;
+   flex-wrap: wrap;
+   gap: var(--s1);
+   margin-top: var(--s1);
+}
+
+.tag {
+   font-size: 13px;
+}
+
+/* Navegación dentro de la barra superior. Siempre en una fila,
+   entre idioma y compartir; en teléfono usa etiquetas cortas. */
+.title-menu {
+   display: flex;
+   gap: var(--s1);
+   min-width: 0;
+   overflow-x: auto;
+   scrollbar-width: none;
+}
+
+.title-menu::-webkit-scrollbar {
+   display: none;
+}
+
+.link.title-option {
+   flex: 1 0 auto;
+   justify-content: center;
+   min-height: 44px;
+   padding: 10px 6px 6px;
+   border-left-width: 3px;
+   text-align: center;
+}
+
+.link.title-option::before {
+   top: 7px;
+   left: calc(50% - 3px);
+   width: 6px;
+   height: 6px;
+}
+
+.link.title-option::after {
+   display: none;   /* las líneas no caben dentro de la barra */
+}
+
+.link.title-option:focus-visible {
+   outline-offset: -3px;
+}
+
+.title-option .link-text {
+   overflow-wrap: normal;
+   font-size: 14px;
+   line-height: 1.2;
+   letter-spacing: 0;
+}
+
+.title-short {
+   display: none;
+}
+
+/* Teléfono: idioma, tres pestañas iguales y compartir en una sola fila */
+@media (max-width: 640px) {
+   .top-bar {
+      gap: var(--s1);
+      background-color: rgba(209, 205, 183, 0.82);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      transition: box-shadow var(--nier-time) var(--nier-ease);
+   }
+
+   .top-bar.is-scrolled {
+      box-shadow: 0 4px 14px rgba(46, 43, 37, 0.28);
+   }
+
+   .lang-toggle {
+      width: 44px;
+      padding: 0;
+   }
+
+   .lang-toggle-flag {
+      display: none;
+   }
+
+   .title-menu {
+      flex: 1;
+      gap: 4px;
+   }
+
+   .link.title-option {
+      flex: 1 0 0;
+      min-width: max-content;
+      padding: 10px 3px 6px;
+      border-left-width: 2px;
+   }
+
+   .title-long {
+      display: none;
+   }
+
+   .title-short {
+      display: inline;
+   }
+
+   .title-option .link-text {
+      font-size: 13px;
+      white-space: nowrap;
+   }
+}
+
+@media (max-width: 379px) {
+   :root {
+      --nier-track-title: 0.03em;
+   }
+}
+
+@media (max-width: 359px) {
+   :root {
+      --nier-gutter: max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+   }
+}
+
+@media (min-width: 641px) {
+   .title-menu {
+      margin-inline: var(--s2);
+   }
+
+   .link.title-option {
+      flex: none;
+      padding-inline: var(--s2);
+   }
+}
+
+@media (min-width: 1000px) {
+   .link.title-option {
+      padding: 0 var(--s2) 0 var(--s3);
+   }
+
+   .link.title-option::before {
+      top: 50%;
+      left: var(--s1);
+      width: 8px;
+      height: 8px;
+   }
+
+   .title-option .link-text {
+      letter-spacing: 0.02em;
+   }
+
+   .title-option .link-text:not(:lang(hi)) {
+      text-transform: uppercase;
+   }
+}
+
+/* ---------- 10 · Página ---------- */
+.links-container {
+   display: grid;
+   gap: var(--s2);
+}
+
+.links-container > :not(.link) {
+   grid-column: 1 / -1;
+   min-width: 0;
+}
+
+.link-text {
+   font-size: clamp(1rem, 0.96rem + 0.15vw, 1.08rem);
+}
+
+.footer {
+   margin-top: var(--s4);
+   padding: var(--s3) 0 var(--s4);
+   border-top: 3px solid var(--nier-black);
+   text-align: center;
+   font-size: 14px;
+}
+
+.footer p + p {
+   margin-top: var(--s1);
+}
+
+@media (max-width: 767px) {
+   .links-container > .link:not(.link--soon)::after {
+      inset: -4px 0;
+   }
+}
+
+/* La etiqueta "Próximamente" baja bajo el texto */
+@media (max-width: 480px) {
+   .link--soon {
+      flex-wrap: wrap;
+      row-gap: var(--s1);
+   }
+
+   .link--soon > div:not(.link-image) {
+      flex-basis: calc(100% - var(--nier-icon) - var(--nier-col));
+   }
+
+   .soon-badge {
+      margin-left: calc(var(--nier-icon) + var(--nier-col));
+   }
+}
+
+/* Pantallas muy angostas: sitio para palabras largas (alemán, ruso) */
+@media (max-width: 379px) {
+   .links-container .link-text {
+      font-size: 15px;
+      letter-spacing: 0;
+   }
+}
+
+@media (min-width: 768px) {
+   :root {
+      --nier-gutter: max(32px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+      --nier-bar: calc(72px + env(safe-area-inset-top, 0px));
+   }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+   html {
+      scroll-behavior: smooth;
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   *,
+   *::before,
+   *::after {
+      transition: none !important;
+      animation: none !important;
+   }
+}

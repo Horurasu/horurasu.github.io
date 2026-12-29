@@ -6,7 +6,8 @@
    if (!panel || !qrContainer) return;
 
    var rendered = false;
-   var desktopQuery = window.matchMedia('(min-width: 1000px)');
+   var closeBtn = document.getElementById('qrClose');
+   var shareBtn = document.getElementById('shareToggle');
 
    function renderQr() {
       if (!rendered) {
@@ -29,19 +30,23 @@
 
    function toggleQrPanel() {
       renderQr();
-      setOpen(!panel.classList.contains('open'));
+      var willOpen = !panel.classList.contains('open');
+      setOpen(willOpen);
+      if (willOpen && closeBtn) closeBtn.focus({ preventScroll: true });
+   }
+
+   function closeQrPanel() {
+      setOpen(false);
+      if (shareBtn) shareBtn.focus({ preventScroll: true });
    }
 
    window.toggleQrPanel = toggleQrPanel;
 
-   function syncWithViewport() {
-      if (desktopQuery.matches) {
-         renderQr();
-         setOpen(true);
-      } else {
-         setOpen(false);
-      }
-   }
+   if (closeBtn) closeBtn.addEventListener('click', closeQrPanel);
+
+   document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && panel.classList.contains('open')) closeQrPanel();
+   });
 
    if (toggleBtn) {
       toggleBtn.addEventListener('click', function (e) {
@@ -51,19 +56,10 @@
    }
 
    document.addEventListener('click', function (e) {
-      if (desktopQuery.matches) return;
       var clickedToggle = (toggleBtn && toggleBtn.contains(e.target)) ||
          (e.target.closest && e.target.closest('[data-share="qr"]'));
       if (!panel.contains(e.target) && !clickedToggle) {
          setOpen(false);
       }
    });
-
-   if (desktopQuery.addEventListener) {
-      desktopQuery.addEventListener('change', syncWithViewport);
-   } else if (desktopQuery.addListener) {
-      desktopQuery.addListener(syncWithViewport);
-   }
-
-   syncWithViewport();
 })();

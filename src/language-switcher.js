@@ -1,5 +1,8 @@
 const translations = {
    es: {
+     socialMediaShort: "Redes",
+     researchShort: "Invest.",
+     programmingShort: "Código",
      profileTitle: "Maestro en Innovación en Entornos Virtuales de Enseñanza Aprendizaje (MIEVEA) | Ingeniero en Software | Desarrollador de Tecnologías Inmersivas | Investigador en Tecnologías Inmersivas",
      profileRole: "Desarrollador e Investigador en Tecnologías Inmersivas",
      tags: ["Desarrollo", "Mundos Virtuales", "Educación", "Investigación", "IA Inmersiva"],
@@ -36,6 +39,9 @@ const translations = {
      footerMessage: "Gracias por visitar mi página personal. Si deseas contactarme para colaboraciones, proyectos o cualquier consulta, no dudes en hacerlo."
    },
    en: {
+     socialMediaShort: "Social",
+     researchShort: "Research",
+     programmingShort: "Code",
      profileTitle: "Master's Degree in Innovation in Virtual Teaching and Learning Environments (MIEVEA) | Software Engineer | Immersive Technologies Developer | Immersive Technologies Researcher",
      profileRole: "Immersive Technologies Developer & Researcher",
      tags: ["Development", "Virtual Worlds", "Education", "Research", "Immersive AI"],
@@ -72,6 +78,9 @@ const translations = {
      footerMessage: "Thank you for visiting my personal page. If you would like to contact me for collaborations, projects, or any inquiries, please feel free to do so."
    },
    ja: {
+     socialMediaShort: "SNS",
+     researchShort: "研究",
+     programmingShort: "コード",
      profileTitle: "仮想教育・学習環境におけるイノベーション修士（MIEVEA） | ソフトウェアエンジニア | イマーシブテクノロジー開発者 | イマーシブテクノロジー研究者",
      profileRole: "イマーシブテクノロジー開発者・研究者",
      tags: ["開発", "バーチャルワールド", "教育", "研究", "イマーシブAI"],
@@ -108,6 +117,9 @@ const translations = {
      footerMessage: "私の個人ページを訪問していただきありがとうございます。コラボレーション、プロジェクト、または質問がある場合は、遠慮なくご連絡ください。"
    },
    de: {
+     socialMediaShort: "Social",
+     researchShort: "Forschung",
+     programmingShort: "Code",
      profileTitle: "Master in Innovation in virtuellen Lehr- und Lernumgebungen (MIEVEA) | Softwareingenieur | Entwickler immersiver Technologien | Forscher für immersive Technologien",
      profileRole: "Entwickler und Forscher für immersive Technologien",
      tags: ["Entwicklung", "Virtuelle Welten", "Bildung", "Forschung", "Immersive KI"],
@@ -144,6 +156,9 @@ const translations = {
      footerMessage: "Vielen Dank für Ihren Besuch auf meiner persönlichen Seite. Wenn Sie mich wegen Kooperationen, Projekten oder Anfragen kontaktieren möchten, zögern Sie bitte nicht, dies zu tun."
    },
    fr: {
+     socialMediaShort: "Réseaux",
+     researchShort: "Recherche",
+     programmingShort: "Code",
      profileTitle: "Master en Innovation dans les Environnements Virtuels d'Enseignement et d'Apprentissage (MIEVEA) | Ingénieur logiciel | Développeur de technologies immersives | Chercheur en technologies immersives",
      profileRole: "Développeur et chercheur en technologies immersives",
      tags: ["Développement", "Mondes virtuels", "Éducation", "Recherche", "IA immersive"],
@@ -180,6 +195,9 @@ const translations = {
      footerMessage: "Merci de visiter ma page personnelle. Si vous souhaitez me contacter pour des collaborations, des projets ou toute question, n'hésitez pas à le faire."
    },
    hi: {
+     socialMediaShort: "सोशल",
+     researchShort: "शोध",
+     programmingShort: "कोड",
      profileTitle: "आभासी शिक्षण एवं अधिगम वातावरण में नवाचार में मास्टर (MIEVEA) | सॉफ़्टवेयर इंजीनियर | इमर्सिव टेक्नोलॉजी डेवलपर | इमर्सिव टेक्नोलॉजी शोधकर्ता",
      profileRole: "इमर्सिव टेक्नोलॉजी डेवलपर एवं शोधकर्ता",
      tags: ["विकास", "आभासी दुनिया", "शिक्षा", "अनुसंधान", "इमर्सिव एआई"],
@@ -216,6 +234,9 @@ const translations = {
      footerMessage: "मेरे व्यक्तिगत पृष्ठ पर आने के लिए धन्यवाद। यदि आप सहयोग, परियोजनाओं या किसी भी प्रश्न के लिए मुझसे संपर्क करना चाहते हैं, तो कृपया बेझिझक करें।"
    },
    ru: {
+     socialMediaShort: "Соцсети",
+     researchShort: "Наука",
+     programmingShort: "Код",
      profileTitle: "Магистр в области инноваций в виртуальных средах преподавания и обучения (MIEVEA) | Инженер-программист | Разработчик иммерсивных технологий | Исследователь иммерсивных технологий",
      profileRole: "Разработчик и исследователь иммерсивных технологий",
      tags: ["Разработка", "Виртуальные миры", "Образование", "Исследования", "Иммерсивный ИИ"],
@@ -252,6 +273,9 @@ const translations = {
      footerMessage: "Спасибо за посещение моей личной страницы. Если вы хотите связаться со мной для сотрудничества, проектов или любых вопросов, пожалуйста, не стесняйтесь это сделать."
    },
    pt: {
+     socialMediaShort: "Redes",
+     researchShort: "Pesquisa",
+     programmingShort: "Código",
      profileTitle: "Mestre em Inovação em Ambientes Virtuais de Ensino e Aprendizagem (MIEVEA) | Engenheiro de Software | Desenvolvedor de Tecnologias Imersivas | Pesquisador de Tecnologias Imersivas",
      profileRole: "Desenvolvedor e Pesquisador de Tecnologias Imersivas",
      tags: ["Desenvolvimento", "Mundos Virtuais", "Educação", "Pesquisa", "IA Imersiva"],
@@ -288,6 +312,9 @@ const translations = {
      footerMessage: "Obrigado por visitar minha página pessoal. Se você deseja entrar em contato comigo para colaborações, projetos ou qualquer dúvida, fique à vontade para fazê-lo."
    },
    zh: {
+     socialMediaShort: "社交",
+     researchShort: "研究",
+     programmingShort: "编程",
      profileTitle: "虚拟教学与学习环境创新硕士（MIEVEA） | 软件工程师 | 沉浸式技术开发者 | 沉浸式技术研究员",
      profileRole: "沉浸式技术开发者与研究员",
      tags: ["开发", "虚拟世界", "教育", "研究", "沉浸式人工智能"],

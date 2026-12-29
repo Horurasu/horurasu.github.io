@@ -3,7 +3,7 @@
 
 <head>
    <meta charset="UTF-8" />
-   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
    <title>Horurasu | Martín Joaquín Aguilar Muñoz</title>
    <meta name="description" content="Maestro en Innovación en Entornos Virtuales de Enseñanza Aprendizaje (MIEVEA), Ingeniero en Software, desarrollador e investigador en Tecnologías Inmersivas. Redes sociales, proyectos y publicaciones académicas." />
    <meta name="author" content="Martín Joaquín Aguilar Muñoz" />
@@ -23,7 +23,7 @@
    <meta name="twitter:image" content="https://horurasu.github.io/assets/perfil/1765515307327.jpeg" />
 
    <link rel="icon" href="/assets/logos/135672169.png" type="image/x-icon" />
-   <link rel="stylesheet" href="/styles/styles.css" />
+   <link rel="stylesheet" href="/styles/nier.css" />
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
    <link rel="preconnect" href="https://fonts.googleapis.com">
    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,46 +60,151 @@
 </head>
 
 <body>
-   <div class="background"></div>
+   <!-- Fondo decorativo: luna y alcatraces (dibujo vectorial original) -->
+   <div class="background" aria-hidden="true">
+      <svg class="bg-callas bg-callas--left" viewBox="0 0 320 400" focusable="false">
+         <defs>
+            <radialGradient id="cInside" gradientUnits="userSpaceOnUse" cx="0" cy="-62" r="82">
+               <stop offset="0" stop-color="#b9a985" />
+               <stop offset="0.45" stop-color="#e6dfcb" />
+               <stop offset="1" stop-color="#fbf9f1" />
+            </radialGradient>
+            <linearGradient id="cOutside" gradientUnits="userSpaceOnUse" x1="-14" y1="-118" x2="8" y2="0">
+               <stop offset="0" stop-color="#fdfbf5" />
+               <stop offset="0.55" stop-color="#eee9da" />
+               <stop offset="0.85" stop-color="#c3c3a6" />
+               <stop offset="1" stop-color="#969b80" />
+            </linearGradient>
+            <linearGradient id="cFold" gradientUnits="userSpaceOnUse" x1="-46" y1="0" x2="46" y2="0">
+               <stop offset="0" stop-color="#a8987a" stop-opacity="0" />
+               <stop offset="0.6" stop-color="#a8987a" stop-opacity="0.1" />
+               <stop offset="1" stop-color="#8f8468" stop-opacity="0.55" />
+            </linearGradient>
+            <linearGradient id="cSpadix" x1="0" y1="0" x2="0" y2="1">
+               <stop offset="0" stop-color="#ecd88f" />
+               <stop offset="1" stop-color="#c9ac62" />
+            </linearGradient>
+            <linearGradient id="cLeaf" x1="0" y1="0" x2="1" y2="1">
+               <stop offset="0" stop-color="#a5aa91" />
+               <stop offset="0.6" stop-color="#838a70" />
+               <stop offset="1" stop-color="#9a9d83" stop-opacity="0.6" />
+            </linearGradient>
+            <linearGradient id="cLeafShade" x1="0" y1="0" x2="1" y2="1">
+               <stop offset="0" stop-color="#656c55" stop-opacity="0.7" />
+               <stop offset="1" stop-color="#7b8169" stop-opacity="0.15" />
+            </linearGradient>
+            <linearGradient id="cStem" gradientUnits="userSpaceOnUse" x1="0" y1="180" x2="0" y2="400">
+               <stop offset="0" stop-color="#a9ad92" />
+               <stop offset="0.7" stop-color="#858b70" />
+               <stop offset="1" stop-color="#858b70" stop-opacity="0.35" />
+            </linearGradient>
+            <radialGradient id="cWash">
+               <stop offset="0" stop-color="#868c72" stop-opacity="0.4" />
+               <stop offset="1" stop-color="#868c72" stop-opacity="0" />
+            </radialGradient>
+            <!-- borde irregular de acuarela -->
+            <filter id="cPaint" x="-10%" y="-10%" width="120%" height="120%">
+               <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="7" result="n" />
+               <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" />
+               <feGaussianBlur stdDeviation="0.5" />
+            </filter>
+            <filter id="cFar" x="-10%" y="-10%" width="120%" height="120%">
+               <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="21" result="n" />
+               <feDisplacementMap in="SourceGraphic" in2="n" scale="12" xChannelSelector="R" yChannelSelector="G" />
+               <feGaussianBlur stdDeviation="1.9" />
+            </filter>
+
+            <!-- abierta, tres cuartos -->
+            <g id="callaOpen">
+               <path fill="url(#cInside)" d="M-4-4C-15-34-46-50-52-80C-57-106-34-122-10-126C10-129 24-138 41-154C37-136 50-120 51-98C52-74 28-54 14-36C8-26 5-14 3-3Z" />
+               <path fill="url(#cSpadix)" d="M-5-52C-7-70-4-88 1-101C4-108 11-106 11-99C11-84 7-68 5-51Z" />
+               <path fill="url(#cOutside)" d="M-4-4C-15-34-46-50-52-80C-46-68-24-58-3-57C17-57 36-70 51-98C52-74 28-54 14-36C8-26 5-14 3-3Z" />
+               <path fill="url(#cFold)" d="M-1-3C0-24 6-42 17-60C32-66 43-80 51-98C52-74 28-54 14-36C8-26 5-14 3-3Z" />
+            </g>
+            <!-- entreabierta, de perfil -->
+            <g id="callaSide">
+               <path fill="url(#cInside)" d="M-18-92C-12-110-2-120 6-142C10-122 27-113 37-97C30-84 8-76-18-92Z" />
+               <path fill="url(#cSpadix)" d="M4-84C7-98 11-108 16-112C20-113 21-108 19-102C16-94 14-88 13-82Z" />
+               <path fill="url(#cOutside)" d="M-3 0C-9-30-24-60-20-90C-8-82 18-82 37-97C25-88 17-70 12-50C9-32 6-14 3 0Z" />
+               <path fill="url(#cFold)" d="M0 0C1-32 6-60 20-87C26-89 32-92 37-97C25-88 17-70 12-50C9-32 6-14 3 0Z" />
+            </g>
+            <!-- de espaldas -->
+            <g id="callaBack">
+               <path fill="url(#cOutside)" d="M-3 0C-11-26-41-44-43-76C-44-100-24-108-13-122C-8-128-6-136-9-148C6-136 9-118 22-108C36-98 45-84 40-66C34-42 12-30 4 0Z" />
+               <path fill="url(#cFold)" d="M0 0C6-34 20-66 14-114C30-104 46-88 40-66C34-42 12-30 4 0Z" />
+               <path class="calla-vein" d="M0-8C-4-44-14-84-10-130M-2-10C-10-36-28-58-32-84M2-10C10-38 24-56 28-82" />
+            </g>
+
+            <!-- hojas sagitadas: cada una con su propia caída -->
+            <g id="leafDroop">
+               <path fill="url(#cLeaf)" d="M0 0C-9-15-28-27-46-17C-41-41-13-59 17-55C40-54 50-44 70-35C90-26 101-7 109 9C115 22 119 38 123 62C108 45 92 42 74 40C52 36 34 34 18 45C6 52-9 49-22 38C-10 30-3 15 0 0Z" />
+               <path fill="url(#cLeafShade)" d="M0 0C36-18 88-2 123 62C108 45 92 42 74 40C52 36 34 34 18 45C6 52-9 49-22 38C-10 30-3 15 0 0Z" />
+               <path class="calla-rib" d="M0 0C36-18 88-2 121 58M30-8C40-22 48-30 60-36M62 2C72-8 80-14 90-16M36-7C42 8 48 20 56 32" />
+            </g>
+            <g id="leafBend">
+               <path fill="url(#cLeaf)" d="M0 0C12-7 27-5 38 10C43-14 35-40 21-63C8-82-20-113-60-117C-82-119-98-104-108-78C-92-90-82-88-71-77C-57-62-55-40-41-25C-33-14-29-4-33 13C-21 3-10-3 0 0Z" />
+               <path fill="url(#cLeafShade)" d="M0 0C-12-50-54-110-108-78C-92-90-82-88-71-77C-57-62-55-40-41-25C-33-14-29-4-33 13C-21 3-10-3 0 0Z" />
+               <path class="calla-rib" d="M0 0C-12-50-54-110-106-80M-9-30C2-44 8-54 10-68M-30-66C-24-78-22-88-24-98M-14-40C-26-42-36-42-46-38" />
+            </g>
+            <g id="leafNarrow">
+               <path fill="url(#cLeaf)" d="M0 0C-7-10-19-11-26 1C-31-28-15-56 5-81C21-101 47-110 71-88C79-80 82-68 80-54C70-70 60-70 50-58C36-42 27-16 21 7C15-2 7-4 0 0Z" />
+               <path fill="url(#cLeafShade)" d="M0 0C4-42 36-104 80-54C70-70 60-70 50-58C36-42 27-16 21 7C15-2 7-4 0 0Z" />
+               <path class="calla-rib" d="M0 0C4-42 36-104 79-56" />
+            </g>
+         </defs>
+         <ellipse cx="130" cy="350" rx="170" ry="110" fill="url(#cWash)" />
+         <g filter="url(#cFar)" opacity="0.6">
+            <path class="calla-stem" stroke-width="4" d="M150 410C172 372 218 350 226 292M96 410C84 380 40 372 44 318" />
+            <use href="#leafNarrow" transform="translate(196 352) rotate(24) scale(0.8)" />
+            <use href="#callaSide" transform="translate(226 294) rotate(27) scale(0.58)" />
+         </g>
+         <g filter="url(#cPaint)">
+            <path class="calla-stem" stroke-width="4" d="M92 410C92 388 82 372 74 352" />
+            <use href="#leafBend" transform="translate(76 354) rotate(-6) scale(0.72)" />
+            <path class="calla-stem" stroke-width="6.5" d="M118 410C104 344 152 300 134 214" />
+            <use href="#callaOpen" transform="translate(134 218) rotate(-13) scale(0.98)" />
+            <path class="calla-stem" stroke-width="4.5" d="M134 410C138 384 146 366 164 350" />
+            <use href="#leafDroop" transform="translate(162 352) rotate(6) scale(0.86)" />
+         </g>
+      </svg>
+
+      <svg class="bg-callas bg-callas--right" viewBox="0 0 320 400" focusable="false">
+         <ellipse cx="212" cy="358" rx="150" ry="90" fill="url(#cWash)" />
+         <g filter="url(#cFar)" opacity="0.6">
+            <path class="calla-stem" stroke-width="4" d="M226 410C222 376 168 366 158 330" />
+            <use href="#leafBend" transform="translate(166 372) rotate(-24) scale(0.56)" />
+            <use href="#callaSide" transform="translate(158 332) rotate(-31) scale(-0.5 0.54)" />
+         </g>
+         <g filter="url(#cPaint)">
+            <path class="calla-stem" stroke-width="4.5" d="M256 410C262 388 268 374 264 356" />
+            <use href="#leafNarrow" transform="translate(262 360) rotate(-20) scale(0.94)" />
+            <path class="calla-stem" stroke-width="5.5" d="M236 410C248 356 196 322 218 262" />
+            <use href="#callaBack" transform="translate(217 266) rotate(17) scale(0.76)" />
+            <path class="calla-stem" stroke-width="4" d="M232 410C228 396 216 384 204 378" />
+            <use href="#leafDroop" transform="translate(206 380) rotate(14) scale(-0.6 0.66)" />
+         </g>
+      </svg>
+   </div>
+      <svg class="bg-moon" aria-hidden="true" viewBox="0 0 400 400" focusable="false">
+         <defs>
+            <radialGradient id="moonFill" cx="42%" cy="38%" r="62%">
+               <stop offset="0" stop-color="#f6f3e8" />
+               <stop offset="0.75" stop-color="#ece8d9" />
+               <stop offset="1" stop-color="#e2decb" />
+            </radialGradient>
+         </defs>
+         <circle cx="200" cy="200" r="170" fill="url(#moonFill)" />
+         <g class="moon-seas">
+            <ellipse cx="150" cy="140" rx="44" ry="30" transform="rotate(-24 150 140)" />
+            <ellipse cx="232" cy="118" rx="26" ry="17" />
+            <ellipse cx="262" cy="212" rx="38" ry="26" transform="rotate(30 262 212)" />
+            <ellipse cx="160" cy="252" rx="30" ry="18" transform="rotate(12 160 252)" />
+         </g>
+         <circle class="moon-ring" cx="200" cy="200" r="192" />
+      </svg>
    <div class="overlay"></div>
 
-   <button class="share-toggle" id="shareToggle" type="button" aria-expanded="false" aria-label="Compartir perfil">
-      <i class="fas fa-share-alt" aria-hidden="true"></i>
-   </button>
-   <div class="share-panel" id="sharePanel">
-      <button class="share-option share-option-qr" type="button" data-share="qr" title="Código QR">
-         <i class="fas fa-qrcode" aria-hidden="true"></i>
-      </button>
-      <button class="share-option" type="button" data-share="whatsapp" title="WhatsApp">
-         <i class="fab fa-whatsapp whatsapp-icon"></i>
-      </button>
-      <button class="share-option" type="button" data-share="facebook" title="Facebook">
-         <i class="fab fa-facebook facebook-icon"></i>
-      </button>
-      <button class="share-option" type="button" data-share="x" title="X / Twitter">
-         <i class="fab fa-twitter twitter-icon"></i>
-      </button>
-      <button class="share-option" type="button" id="shareCopyBtn" title="Copiar enlace">
-         <i class="fas fa-link" aria-hidden="true"></i>
-      </button>
-   </div>
-   <span class="share-toast" id="shareToast">Enlace copiado</span>
-
-   <button class="qr-toggle" id="qrToggle" type="button" aria-expanded="false" aria-label="Mostrar código QR">
-      <i class="fas fa-qrcode"></i>
-   </button>
-   <div class="qr-panel" id="qrPanel">
-      <div id="qrCode"></div>
-      <span class="qr-hint">Escanea para compartir este perfil</span>
-   </div>
-
-   <!-- flor de 2B (enlace a su perfil) ocultada temporalmente -->
-   <img src="/assets/background/florblanca.png" alt="" class="corner-flower corner-flower--fixed" aria-hidden="true" style="display:none" />
-   <span class="flower-quote flower-quote--fixed" aria-hidden="true" style="display:none">
-      "Glory to mankind."
-      <span class="flower-quote-author">— 2B, YoRHa</span>
-   </span>
-
+   <div class="top-bar">
    <button class="lang-toggle" id="langToggle" type="button" aria-expanded="false" aria-label="Cambiar idioma, idioma actual: Español">
       <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/flags/4x3/mx.svg" alt="" class="lang-toggle-flag" id="langToggleFlag" onerror="this.style.display='none'" />
       <span class="lang-toggle-code" id="langToggleCode">ES</span>
@@ -145,7 +250,44 @@
       </div>
    </div>
 
-   <div class="container">
+      <nav class="title-menu">
+         <a href="#redes" class="link title-option"><span class="link-text title-long" data-i18n="socialMedia">Redes Sociales</span><span class="link-text title-short" data-i18n="socialMediaShort">Redes</span></a>
+         <a href="#investigacion" class="link title-option"><span class="link-text title-long" data-i18n="research">Investigación</span><span class="link-text title-short" data-i18n="researchShort">Invest.</span></a>
+         <a href="#programacion" class="link title-option"><span class="link-text title-long" data-i18n="programming">Programación</span><span class="link-text title-short" data-i18n="programmingShort">Código</span></a>
+      </nav>
+
+   <button class="share-toggle" id="shareToggle" type="button" aria-expanded="false" aria-label="Compartir perfil">
+      <i class="fas fa-share-alt" aria-hidden="true"></i>
+   </button>
+   <div class="share-panel" id="sharePanel">
+      <button class="share-option share-option-qr" type="button" data-share="qr" title="Código QR">
+         <i class="fas fa-qrcode" aria-hidden="true"></i>
+      </button>
+      <button class="share-option" type="button" data-share="whatsapp" title="WhatsApp">
+         <i class="fab fa-whatsapp whatsapp-icon"></i>
+      </button>
+      <button class="share-option" type="button" data-share="facebook" title="Facebook">
+         <i class="fab fa-facebook facebook-icon"></i>
+      </button>
+      <button class="share-option" type="button" data-share="x" title="X / Twitter">
+         <i class="fab fa-twitter twitter-icon"></i>
+      </button>
+      <button class="share-option" type="button" id="shareCopyBtn" title="Copiar enlace">
+         <i class="fas fa-link" aria-hidden="true"></i>
+      </button>
+   </div>
+   <span class="share-toast" id="shareToast">Enlace copiado</span>
+   </div>
+
+   <!-- flor de 2B (enlace a su perfil) ocultada temporalmente -->
+   <img src="/assets/background/florblanca.png" alt="" class="corner-flower corner-flower--fixed" aria-hidden="true" style="display:none" />
+   <span class="flower-quote flower-quote--fixed" aria-hidden="true" style="display:none">
+      "Glory to mankind."
+      <span class="flower-quote-author">— 2B, YoRHa</span>
+   </span>
+
+   <header class="title-screen">
+      <div class="title-content">
       <div class="profile">
          <img src="/assets/perfil/1765515307327.jpeg" alt="Foto de Perfil" class="profile-image" />
          <h1 class="profile-name">Martín Joaquín Aguilar Muñoz</h1>
@@ -166,12 +308,15 @@
             <span class="tag tag-color-5">IA Inmersiva</span>
          </div>
       </div>
+      </div>
+   </header>
 
+   <div class="container">
          <div class="seigaiha-divider"></div>
 
       <div class="links-container">
          <a>
-         <div class="section-header social-header">
+         <div class="section-header social-header" id="redes">
             <h2><i class="fas fa-share-alt"></i> Redes Sociales</h2>
          </div>
          </a>
@@ -220,7 +365,7 @@
          <div class="shelf" aria-hidden="true"></div>
 
          <a>
-         <div class="section-header research-header">
+         <div class="section-header research-header" id="investigacion">
             <h2><i class="fas fa-flask"></i> Investigación</h2>
          </div>
          </a>
@@ -357,7 +502,7 @@
          <div class="shelf" aria-hidden="true"></div>
 
          <a>
-         <div class="section-header programming-header">
+         <div class="section-header programming-header" id="programacion">
             <h2><i class="fas fa-code"></i> Programación</h2>
          </div>
          </a>
@@ -385,7 +530,14 @@
          <div class="shelf" aria-hidden="true"></div>
       </div>
 
-      <div class="seigaiha-divider"></div>
+   <button class="qr-toggle" id="qrToggle" type="button" aria-expanded="false" aria-label="Mostrar código QR">
+      <i class="fas fa-qrcode"></i>
+   </button>
+   <div class="qr-panel" id="qrPanel">
+      <button class="qr-close" id="qrClose" type="button" aria-label="Cerrar"><span aria-hidden="true">&times;</span></button>
+      <div id="qrCode"></div>
+      <span class="qr-hint">Escanea para compartir este perfil</span>
+   </div>
 
       <script src="/src/script.js"></script>
       <script src="/src/language-switcher.js"></script>
@@ -394,6 +546,7 @@
       <script src="/src/lang-toggle.js"></script>
       <script src="/src/share-toggle.js"></script>
       <script src="/src/scroll-reveal.js"></script>
+      <script src="/src/top-bar.js"></script>
       <script src="/src/flower-glow.js"></script>
 
 
@@ -402,7 +555,7 @@
             Gracias por visitar mi página personal. Si deseas contactarme para
             colaboraciones, proyectos o cualquier consulta, no dudes en hacerlo.
          </p>
-         <p>&copy; <span id="current-year">2026</span> - <a href="https://github.com/Horurasu"
+         <p>&copy; <span id="current-year">2027</span> - <a href="https://github.com/Horurasu"
                target="_blank">Horurasu</a></p>
       </div>
    </div>
