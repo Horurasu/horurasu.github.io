@@ -795,6 +795,16 @@ body {
    color: #ffffff;
 }
 
+.link-image.dialnet-icon {
+   background-color: #7B3B55;
+   color: #ffffff;
+}
+
+.link-image.hcommons-icon {
+   background-color: #2F6B4A;
+   color: #ffffff;
+}
+
 .link-image.researchmap-icon {
    background-color: #2E8B57;
    color: #ffffff;
@@ -1292,6 +1302,8 @@ body {
 .link[href*="orcid.org"]         { --cloth: #566d27; } /* verde oliva ORCID */
 .link[href*="frontiersin.org"]   { --cloth: #95402b; } /* bermellón */
 .link[href*="sciprofiles.com"]   { --cloth: #5e4f79; } /* pizarra violácea */
+.link[href*="dialnet.unirioja"]  { --cloth: #7b3b55; } /* burdeos */
+.link[href*="hcommons.org"]      { --cloth: #2f6b4a; } /* verde bosque */
 .link[href*="investigacion.umq"] { --cloth: #32487b; } /* azul medianoche */
 .link[href*="ciite.umq"]         { --cloth: #00646d; } /* petróleo */
 .link.link--soon                 { --cloth: #614083; } /* morado */
@@ -1311,6 +1323,7 @@ body {
 /* 2 · nervios */
 .link[href*="facebook.com"]::after,
 .link[href*="academia.edu"]::after,
+.link[href*="hcommons.org"]::after,
 .link.link--soon::after {
    background:
       linear-gradient(90deg,
@@ -1390,6 +1403,7 @@ body {
 
 /* 6 · costura */
 .link[href*="researchgate.net"]::after,
+.link[href*="dialnet.unirioja"]::after,
 .link[href*="ciite.umq"]::after {
    background:
       repeating-linear-gradient(90deg, var(--rule) 0 6px, transparent 6px 11px) left 20px top 4px / calc(100% - 32px) 1px no-repeat,
